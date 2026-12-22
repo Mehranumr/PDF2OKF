@@ -1,8 +1,10 @@
-"""Structural and content checks for a package. Never raises for a bad package: it reports."""
+"""Checks a bundle: the Open Knowledge Format rules, then the converter's own promises.
+
+The second part needs the ``.pdf2okf`` folder. Never raises for a bad bundle: it reports.
+"""
 
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 from collections.abc import Callable
@@ -12,21 +14,37 @@ from typing import Any, Literal
 
 from pydantic import BaseModel
 
-from ..compiler.package import CHUNKS_FILE, RAW_TEXT_FILE, SOURCE_FILE, OkfPackage, list_files
+from ..compiler.package import (
+    CHUNKS_FILE,
+    DATA,
+    ENTITIES_FILE,
+    FULL_TEXT_FILE,
+    INDEX_FILE,
+    KNOWLEDGE_FILE,
+    MANIFEST_FILE,
+    OPTIMIZATION_FILE,
+    RAW_TEXT_FILE,
+    RELATIONSHIPS_FILE,
+    SOURCE_FILE,
+    OkfPackage,
+    list_files,
+)
 from ..errors import PackageError
 from ..extraction.reader import sha256_file
 from ..intelligence.facts import QuoteChecker
 from ..models import Chunk, IndexFile, KnowledgeFile, Manifest
 from ..textutil import loose
+from .okf import check_bundle
 
 Severity = Literal["error", "warning"]
 REQUIRED_FILES = (
     "index.md",
     "document.md",
-    "knowledge.json",
-    "entities.json",
-    "relationships.json",
-    "index.json",
+    FULL_TEXT_FILE,
+    KNOWLEDGE_FILE,
+    ENTITIES_FILE,
+    RELATIONSHIPS_FILE,
+    INDEX_FILE,
     CHUNKS_FILE,
     RAW_TEXT_FILE,
 )
@@ -82,33 +100,14 @@ class Validator:
             return None
 
     def run(self) -> ValidationReport:
-        package = OkfPackage(self.path)  # raises only when this is not a package at all
-        manifest: Manifest | None = self._load("manifest.json", lambda: package.manifest)
-        knowledge = self._load("knowledge.json", lambda: package.knowledge)
-        entities = self._load("entities.json", lambda: package.entities)
-        relationships = self._load("relationships.json", lambda: package.relationships)
-        index: IndexFile | None = self._load("index.json", lambda: package.index)
-        chunks: list[Chunk] | None = self._load(CHUNKS_FILE, lambda: package.chunks)
-        self._load("optimization.json", lambda: package.optimization)
-        raw = self._load(RAW_TEXT_FILE, package.raw_pages)
-        self.checks.append("JSON files parse and match the OKF schema")
-
-        if manifest:
-            self._files(package, manifest)
-        if manifest and index:
-            self._pages(manifest, index, chunks or [], raw)
-        if index:
-            self._sections(package, index)
-            self._tables(package, index)
-        if index and chunks is not None:
-            self._chunks(index, chunks)
-        if knowledge and index and entities and chunks is not None:
-            self._facts(knowledge, index, chunks, {e.id for e in entities.entities}, raw)
-        if relationships and index and entities:
-            self._relationships(relationships, index, {e.id for e in entities.entities}, raw)
-        if manifest:
-            self._metadata(manifest, index, knowledge, entities, relationships, chunks)
-        self._markdown(package)
+        self.checks.append("Files follow the Open Knowledge Format 0.3")
+        if (self.path / MANIFEST_FILE).is_file() or not (self.path / "index.md").is_file():
+            package = OkfPackage(self.path)  # raises only when this is not a bundle at all
+            self._okf(own=True)
+            self._own(package)
+        else:
+            self._okf(own=False)
+            self.checks.append(f"Not made by pdf2okf (no {DATA} folder), so quotes and pages were not checked")
         for (severity, code), count in self._counts.items():
             if count > MAX_PER_CODE:
                 self.issues.append(
@@ -125,6 +124,40 @@ class Validator:
             issues=self.issues,
         )
 
+    def _okf(self, own: bool) -> None:
+        for finding in check_bundle(self.path):
+            # The format tolerates these, but a bundle written by pdf2okf never has them.
+            broken = own and finding.code in ("okf-not-a-concept", "okf-version")
+            severity: Severity = "error" if broken or finding.severity == "error" else "warning"
+            self._add(severity, finding.code, finding.message, finding.file)
+
+    def _own(self, package: OkfPackage) -> None:
+        manifest: Manifest | None = self._load(MANIFEST_FILE, lambda: package.manifest)
+        knowledge = self._load(KNOWLEDGE_FILE, lambda: package.knowledge)
+        entities = self._load(ENTITIES_FILE, lambda: package.entities)
+        relationships = self._load(RELATIONSHIPS_FILE, lambda: package.relationships)
+        index: IndexFile | None = self._load(INDEX_FILE, lambda: package.index)
+        chunks: list[Chunk] | None = self._load(CHUNKS_FILE, lambda: package.chunks)
+        self._load(OPTIMIZATION_FILE, lambda: package.optimization)
+        raw = self._load(RAW_TEXT_FILE, package.raw_pages)
+        self.checks.append("Data files parse and match their schema")
+
+        if manifest:
+            self._files(package, manifest)
+        if manifest and index:
+            self._pages(manifest, index, chunks or [], raw)
+        if index:
+            self._sections(package, index)
+            self._tables(package, index)
+        if index and chunks is not None:
+            self._chunks(index, chunks)
+        if knowledge and index and entities and chunks is not None:
+            self._facts(knowledge, index, chunks, {e.id for e in entities.entities}, raw)
+        if relationships and index and entities:
+            self._relationships(relationships, index, {e.id for e in entities.entities}, raw)
+        if manifest:
+            self._metadata(manifest, index, knowledge, entities, relationships, chunks)
+
     # --- individual checks -----------------------------------------------------------------------
 
     def _files(self, package: OkfPackage, manifest: Manifest) -> None:
@@ -137,14 +170,14 @@ class Validator:
             try:
                 target = package.file(name)
             except PackageError as exc:
-                self.error("unsafe-path", exc.message, "manifest.json")
+                self.error("unsafe-path", exc.message, MANIFEST_FILE)
                 continue
             if not target.is_file():
                 if name not in REQUIRED_FILES:
                     self.error("missing-file", f"{name} is listed in the manifest but missing.", name)
             elif target.stat().st_size != record.size_bytes or sha256_file(target) != record.sha256:
-                self.error("checksum", f"{name} was changed after the package was made.", name)
-        for name in sorted(present - set(manifest.files) - {"manifest.json"}):
+                self.error("checksum", f"{name} was changed after the conversion.", name)
+        for name in sorted(present - set(manifest.files) - {MANIFEST_FILE}):
             self.warning("unlisted-file", f"{name} is not listed in the manifest.", name)
         if manifest.source.included:
             if SOURCE_FILE not in manifest.files:
@@ -154,7 +187,7 @@ class Validator:
                     SOURCE_FILE,
                 )
             elif manifest.files[SOURCE_FILE].sha256 != manifest.source.sha256:
-                self.error("metadata", "The source checksum does not match original/source.pdf.", "manifest.json")
+                self.error("metadata", "The source checksum does not match the PDF in the bundle.", MANIFEST_FILE)
 
     def _pages(self, manifest: Manifest, index: IndexFile, chunks: list[Chunk], raw: dict[int, str] | None) -> None:
         self.checks.append("Every page is accounted for and has content")
@@ -194,15 +227,15 @@ class Validator:
                     where,
                 )
         if not chunks:
-            self.error("empty-extraction", "The package has no content.")
+            self.error("empty-extraction", "The bundle has no content.")
 
     def _sections(self, package: OkfPackage, index: IndexFile) -> None:
         self.checks.append("Sections are complete and linked")
         identifiers = {s.id for s in index.sections}
         if len(identifiers) != len(index.sections):
-            self.error("duplicate-id", "Section IDs are not unique.", "index.json")
+            self.error("duplicate-id", "Section IDs are not unique.", INDEX_FILE)
         if not index.sections:
-            self.error("missing-section", "There are no sections.", "index.json")
+            self.error("missing-section", "There are no sections.", INDEX_FILE)
         for section in index.sections:
             if not self._exists(package, section.file):
                 self.error("missing-section", f"The file of {section.id} is missing: {section.file}", section.id)
@@ -327,7 +360,7 @@ class Validator:
             self.warning(
                 "unresolved-reference",
                 f"{unresolved} cross-reference(s) in the document point to something that was not found in it.",
-                "relationships.json",
+                RELATIONSHIPS_FILE,
             )
 
     def _metadata(
@@ -347,6 +380,7 @@ class Validator:
             "entities": len(entities.entities) if entities else None,
             "relationships": len(relationships.relationships) if relationships else None,
             "chunks": len(chunks) if chunks is not None else None,
+            "concepts": len(index.concepts) if index else None,
         }
         for name, count in actual.items():
             stated = getattr(manifest.counts, name)
@@ -354,52 +388,29 @@ class Validator:
                 self.error(
                     "metadata",
                     f"The manifest states {stated} {name}, but there are {count}.",
-                    "manifest.json",
+                    MANIFEST_FILE,
                 )
         for name, value in (
-            ("knowledge.json", knowledge),
-            ("entities.json", entities),
-            ("relationships.json", relationships),
-            ("index.json", index),
+            (KNOWLEDGE_FILE, knowledge),
+            (ENTITIES_FILE, entities),
+            (RELATIONSHIPS_FILE, relationships),
+            (INDEX_FILE, index),
         ):
             if value and value.document_id != manifest.document_id:
                 self.error("metadata", f"{name} belongs to another document ({value.document_id}).", name)
         if manifest.document_id != f"doc-{manifest.source.sha256[:16]}":
-            self.error("metadata", "The document ID does not match the source checksum.", "manifest.json")
+            self.error("metadata", "The document ID does not match the source checksum.", MANIFEST_FILE)
         if index:
             statuses = Counter(p.status for p in index.pages)
             if dict(statuses) != {k: v for k, v in manifest.extraction.pages_by_status.items() if v}:
-                self.error("metadata", "The page statuses in the manifest and index.json differ.", "manifest.json")
+                self.error("metadata", "The page statuses in the manifest and index.json differ.", MANIFEST_FILE)
             unread = any(statuses[s] for s in ("failed", "needs_ocr", "garbled"))
             if unread != (manifest.status == "partial"):
                 self.error(
                     "metadata",
                     f"Status is {manifest.status!r}, which does not fit the page statuses.",
-                    "manifest.json",
+                    MANIFEST_FILE,
                 )
-
-    def _markdown(self, package: OkfPackage) -> None:
-        """Conformance of the Markdown layer with the Open Knowledge Format."""
-        self.checks.append("Markdown files have valid frontmatter")
-        for path in sorted(package.path.rglob("*.md")):
-            name = path.relative_to(package.path).as_posix()
-            text = path.read_text(encoding="utf-8", errors="replace")
-            match = re.match(r"---\n(.*?)\n---\n", text, re.S)
-            if not match:
-                self.error("frontmatter", f"{name} has no frontmatter.", name)
-                continue
-            values = {}
-            for line in match.group(1).splitlines():
-                key, _, value = line.partition(": ")
-                try:
-                    values[key] = json.loads(value)
-                except json.JSONDecodeError:
-                    self.error("frontmatter", f"{name}: the value of {key!r} is not valid.", name)
-            if name == "index.md":
-                if "okf_version" not in values:
-                    self.error("frontmatter", "index.md does not state okf_version.", name)
-            elif not values.get("type"):
-                self.error("frontmatter", f"{name} has no type.", name)
 
 
 def validate_package(path: Path | str) -> ValidationReport:

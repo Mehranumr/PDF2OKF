@@ -1,0 +1,216 @@
+{
+ "format": "pdf2okf-data",
+ "data_version": "1.0.0",
+ "okf_version": "0.3",
+ "generator": "pdf2okf/0.1.0",
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "title": "Company Registration Guide",
+ "document_type": "government",
+ "document_type_confidence": 0.91,
+ "language": "en",
+ "languages": {
+  "en": 1.0
+ },
+ "page_count": 2,
+ "source": {
+  "filename": "company-registration.pdf",
+  "sha256": "8c7cab1e8d8f8b0b46e10d02f18af0b74bc05b7b62bab783b15081516a56b97f",
+  "size_bytes": 13069,
+  "included": true,
+  "metadata": {
+   "format": "PDF 1.7",
+   "title": "Company Registration Guide",
+   "creationDate": "D:20250101000000Z",
+   "modDate": "D:20250101000000Z"
+  }
+ },
+ "extraction": {
+  "name": "pymupdf",
+  "version": "2.3",
+  "ocr_engine": null,
+  "ocr_languages": null,
+  "pages_by_status": {
+   "ok": 2
+  }
+ },
+ "processed_at": "2026-12-22T12:17:55Z",
+ "status": "complete",
+ "warnings": [],
+ "counts": {
+  "sections": 9,
+  "chunks": 9,
+  "tables": 1,
+  "facts": 24,
+  "entities": 26,
+  "relationships": 5,
+  "concepts": 21
+ },
+ "tokenizer": {
+  "name": "heuristic-v1",
+  "exact": false,
+  "note": "Offline estimate. Real counts depend on the model; use it for comparison, not billing."
+ },
+ "llm": null,
+ "files": {
+  ".pdf2okf/chunks.jsonl": {
+   "sha256": "2a5412598485e97f488610c11fe1c028b8cdadf281bd52aa5283df0541286486",
+   "size_bytes": 5722
+  },
+  ".pdf2okf/entities.json": {
+   "sha256": "dcc938bfd0d0cd7b25e03f7a88cddda556abd36ad547ca3f83f6e2f28125bee9",
+   "size_bytes": 6861
+  },
+  ".pdf2okf/extracted.txt": {
+   "sha256": "260703cd11d5c6e054eced81087b213ef9770a258cd01e4a2f129fd722d758e4",
+   "size_bytes": 2406
+  },
+  ".pdf2okf/full.md": {
+   "sha256": "e279491b8e2b8b661eea9459e93583ef962d4f95d0f33c9ad498c8d879448d5d",
+   "size_bytes": 2467
+  },
+  ".pdf2okf/index.json": {
+   "sha256": "917acf7e9158b325251a72c8ec2430c6d47fb260234f9f7cb4038afee8ee5889",
+   "size_bytes": 9681
+  },
+  ".pdf2okf/knowledge.json": {
+   "sha256": "3e30080825741f51d096e6f6c43a41019345fd00bdbc8ecfd751ea4a56ab2e81",
+   "size_bytes": 14412
+  },
+  ".pdf2okf/relationships.json": {
+   "sha256": "ab8db6666b1ab63d42202954e0a36780b14789b54042a325260001dc8f2c25ff",
+   "size_bytes": 1688
+  },
+  ".pdf2okf/tables/tbl-0001.json": {
+   "sha256": "d2577dc35b551868dbd22ac07fc6483755b04efacee16f66007b7a3dfa336184",
+   "size_bytes": 483
+  },
+  "definitions/beneficial-owner.md": {
+   "sha256": "ad12f9def06c2d477d7229e35d1b693960a3545b637815dd2e3858c4320aa2f2",
+   "size_bytes": 690
+  },
+  "definitions/index.md": {
+   "sha256": "0c757ebf8a5314ba922c4c01713d527ee5a3f2a06578d2b0dd163ea06e5a920f",
+   "size_bytes": 452
+  },
+  "definitions/private-company.md": {
+   "sha256": "d1d98d77b3c5ddc7bf6e9337b79cb31fe875c7fc6db33609f1f43253ae8eb8fd",
+   "size_bytes": 714
+  },
+  "definitions/registered-office.md": {
+   "sha256": "76fac0124d3af233e23a8b89a44078467f2f817f210a8e65607a1fb888ed03bc",
+   "size_bytes": 710
+  },
+  "document.md": {
+   "sha256": "5e1ac33c63946263204ce44f5bb4e0bb32ea1462749e932bc17c33c4e6490188",
+   "size_bytes": 1627
+  },
+  "index.md": {
+   "sha256": "c68625ff336ff9d9e60a645c13a8812ddaa11d7a0ff6a9c6673d5f43dbbd9968",
+   "size_bytes": 958
+  },
+  "laws/companies-act-2017.md": {
+   "sha256": "0d287261d8c15028cdc201dd52dff2c9648fcf82e52694c11db8210fc07e03fb",
+   "size_bytes": 373
+  },
+  "laws/index.md": {
+   "sha256": "1d37a3d23e02a3b55edb3866773632b9d95bf0aecb98d89b14a415bce8173484",
+   "size_bytes": 94
+  },
+  "log.md": {
+   "sha256": "6cea8ba5fd5ec0b5f3824974266a47a979ddf6f57820f44db990bfe7d499e245",
+   "size_bytes": 93
+  },
+  "organizations/examplia-business-registry.md": {
+   "sha256": "2a778348ecce0ec131339f68ccf62717cab99071d5e9ed13abb538d4178c7ec8",
+   "size_bytes": 1312
+  },
+  "organizations/index.md": {
+   "sha256": "e31b484aea7eacfae01ee7ade559e7d6162e20a3685a3c97ddb16b4fa8fc4783",
+   "size_bytes": 145
+  },
+  "references/source.pdf": {
+   "sha256": "8c7cab1e8d8f8b0b46e10d02f18af0b74bc05b7b62bab783b15081516a56b97f",
+   "size_bytes": 13069
+  },
+  "requirements/1-introduction.md": {
+   "sha256": "01b8610f4fcc0628bc0cace023f724b011771749dad58ac07847a436afa27919",
+   "size_bytes": 548
+  },
+  "requirements/2-1-directors.md": {
+   "sha256": "4b43a35d138f091a73b300130b6f8660c384f2c44202faddeb0c190d4d487d4c",
+   "size_bytes": 681
+  },
+  "requirements/2-registration-requirements.md": {
+   "sha256": "742052fee3a0e9fa688ad95797278e982d6095d9c337297c3136b9341a3a93ac",
+   "size_bytes": 1232
+  },
+  "requirements/3-processing-time.md": {
+   "sha256": "18f37e1a1bdb5a63a6ee4411d4c87c59698c87a575c3bb6b3317379ac403de9a",
+   "size_bytes": 553
+  },
+  "requirements/5-annual-obligations.md": {
+   "sha256": "e50393fdda1842a44af96ac23669c71c69048d1629ad955ca52863de7b8c952b",
+   "size_bytes": 723
+  },
+  "requirements/index.md": {
+   "sha256": "265a7421df7abb3ca9f6f4400afd5d9c91f5ccb554e583de1036f993ec92fc61",
+   "size_bytes": 617
+  },
+  "sections/1-1-definitions.md": {
+   "sha256": "6b201c52818dad79548978d0e0ad7606193af6dc73ecc3ac01b8e6774252ed91",
+   "size_bytes": 1065
+  },
+  "sections/1-introduction.md": {
+   "sha256": "01f11b4700a651db0b9d5bd85b51c219713e49b7245cf1b1c5d87266d00d4b10",
+   "size_bytes": 884
+  },
+  "sections/2-1-directors.md": {
+   "sha256": "7c1c532cf2647c6ea7921d31578876c0cca2b4d8216f5280bcbb1adc0c291088",
+   "size_bytes": 803
+  },
+  "sections/2-registration-requirements.md": {
+   "sha256": "4e6733c0a0726f16ea0617ac722b2fc4e186b1ce67d7cd1abcf34de3ed114072",
+   "size_bytes": 1170
+  },
+  "sections/3-processing-time.md": {
+   "sha256": "b6176990f34c72cda1b37c12a4ce3a6da7d67237e4b51514744a552b38f294d4",
+   "size_bytes": 783
+  },
+  "sections/4-fees.md": {
+   "sha256": "43200d2b40052b8f75c762200e351cb4e60abf0b3f89fe7415a4b527546617f3",
+   "size_bytes": 848
+  },
+  "sections/5-annual-obligations.md": {
+   "sha256": "9cc0dce972f1aba4451aa2dd5918be93645eaa785a844bfc94371d2fd2892c72",
+   "size_bytes": 1055
+  },
+  "sections/6-contact.md": {
+   "sha256": "e8d3268b26dabeaa922c856063ac43d71cc4dcea923016f742e810e54adab247",
+   "size_bytes": 567
+  },
+  "sections/front-matter.md": {
+   "sha256": "bf39ddb052afd2a374546f23a0f448794243982f84cb9a9b7fbb67a457686967",
+   "size_bytes": 749
+  },
+  "sections/index.md": {
+   "sha256": "155655e28bf80843bb055a27def5d32333447f0e4e773af6b5f493aa7b03bf6e",
+   "size_bytes": 1056
+  },
+  "tables/index.md": {
+   "sha256": "be4384ae5c16031db2a4736fb0f6623a5cfb2720b564aa18844d720ffc27f43a",
+   "size_bytes": 151
+  },
+  "tables/table-1-registration-fees.md": {
+   "sha256": "b45bcaf3ee64a1b0eb550fdad11f529cc2ae957ea391b94310ebeddfdafb93a1",
+   "size_bytes": 760
+  },
+  ".pdf2okf/compact.md": {
+   "sha256": "9881cf17f71290ea1d3ecfb865cf43882e119afd2cc5f1e13316d33ddb2e2fd9",
+   "size_bytes": 2499
+  },
+  ".pdf2okf/optimization.json": {
+   "sha256": "daa12a3ec6163af09bed56729c04e0a5da55f3c3f0492f513cf64d6fe7b8c9ce",
+   "size_bytes": 2056
+  }
+ }
+}

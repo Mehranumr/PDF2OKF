@@ -3,7 +3,7 @@
   "name": "pdf2okf",
   "displayName": "PDF2OKF",
   "version": "0.1.0",
-  "description": "Convert PDFs into searchable, source-traceable knowledge packages, so Claude can answer from the right page without rereading the whole document.",
+  "description": "Convert PDFs into searchable, source-traceable OKF (Open Knowledge Format) bundles, so Claude can answer from the right page without rereading the whole document.",
   "author": { "name": "Mehran Khan", "url": "https://github.com/Mehranumr" },
   "homepage": "https://github.com/Mehranumr/PDF2OKF",
   "repository": "https://github.com/Mehranumr/PDF2OKF",

@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "pdf2okf"
 dynamic = ["version"]
-description = "Convert PDFs into OKF packages: structured, searchable, source-traceable knowledge for AI agents."
+description = "Convert PDFs into Open Knowledge Format (OKF) bundles that AI agents can read, search and cite."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Mehran Khan" }]
-keywords = ["pdf", "okf", "knowledge", "rag", "claude-code", "mcp", "ai-agents"]
+keywords = ["pdf", "okf", "open-knowledge-format", "knowledge", "rag", "claude-code", "mcp", "ai-agents"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
@@ -25,7 +25,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 # Deliberately small: everything else is an extra or an external program.
-dependencies = ["pymupdf>=1.24.10", "pydantic>=2.7"]
+dependencies = ["pymupdf>=1.24.10", "pydantic>=2.7", "pyyaml>=6"]
 
 [project.optional-dependencies]
 docling = ["docling>=2.20"]
@@ -34,7 +34,7 @@ anthropic = ["anthropic>=1.0"]
 openai = ["openai>=1.50"]
 qdrant = ["qdrant-client>=1.12"]
 mcp = ["mcp>=2.0,<3"]
-dev = ["pytest>=8", "pytest-cov", "pytest-xdist", "jsonschema>=4.20", "pyyaml>=6", "ruff", "mypy", "build"]
+dev = ["pytest>=8", "pytest-cov", "pytest-xdist", "jsonschema>=4.20", "ruff", "mypy", "build"]
 
 [project.scripts]
 pdf2okf = "pdf2okf.cli.main:main"
@@ -85,7 +85,7 @@ strict = true
 warn_unused_ignores = false
 
 [[tool.mypy.overrides]]
-module = ["pymupdf.*", "docling.*", "docling_core.*", "tiktoken.*", "qdrant_client.*", "anthropic.*", "openai.*", "mcp.*"]
+module = ["pymupdf.*", "docling.*", "docling_core.*", "tiktoken.*", "qdrant_client.*", "anthropic.*", "openai.*", "mcp.*", "yaml.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 

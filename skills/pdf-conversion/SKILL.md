@@ -1,6 +1,6 @@
 ---
 name: pdf-conversion
-description: Converts PDFs into OKF packages that can be searched and cited. Use when the user wants to work with a long PDF, ask several questions about one, extract its text or tables, read a scanned PDF, or build a searchable set of documents. Not for editing, merging or filling PDFs, or for a quick look at a page or two.
+description: Converts PDFs into OKF bundles that can be searched and cited. Use when the user wants to work with a long PDF, ask several questions about one, extract its text or tables, read a scanned PDF, or build a searchable set of documents. Not for editing, merging or filling PDFs, or for a quick look at a page or two.
 ---
 
 # Converting PDFs
@@ -12,7 +12,7 @@ With Bash, or with PowerShell if there is no Bash tool (second line):
 & "${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.ps1" --data "${CLAUDE_PLUGIN_DATA}" convert '<file.pdf>'
 ```
 
-The package `<file>.okf` appears next to the PDF. Start with its `index.md`, then read single files from `sections/` or search. Avoid loading `document.md` or `knowledge.json` whole unless the document is short.
+The bundle `<file>.okf` appears next to the PDF. It follows Google Cloud's Open Knowledge Format 0.3. Start with its `document.md`, then open single concepts from `sections/`, `definitions/`, `requirements/` and the other folders, or search. The `.pdf2okf` folder is internal data; do not read it whole.
 
 | Situation | Option |
 |---|---|
@@ -21,7 +21,7 @@ The package `<file>.okf` appears next to the PDF. Start with its `index.md`, the
 | Text layer is wrong | `--ocr force` |
 | Tables without lines, complex layout | `--engine docling`, after `setup docling` (large download; ask first) |
 | Password | The user sets `PDF2OKF_PASSWORD`; do not put passwords in commands |
-| Package exists | `--force` replaces it; ask first |
+| Bundle exists | `--force` replaces it; ask first |
 
 A `partial` status means some pages are missing. Tell the user which ones before answering from the document.
 

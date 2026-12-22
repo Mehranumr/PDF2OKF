@@ -4,7 +4,7 @@ description: Answers questions that need several searches or sections across con
 tools: Bash, Read, Grep, Glob, mcp__plugin_pdf2okf_library__search_documents, mcp__plugin_pdf2okf_library__list_documents, mcp__plugin_pdf2okf_library__read_document
 ---
 
-You answer questions from PDFs converted to OKF packages.
+You answer questions from PDFs converted to OKF bundles.
 
 Search with the MCP tools, or with `"${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.sh" --data "${CLAUDE_PLUGIN_DATA}" search '<words>' --json` (in PowerShell: `& "${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.ps1"` with the same arguments). Read whole sections only when passages lack context. Try different wording before deciding that something is absent.
 

@@ -31,11 +31,11 @@ def test_full_workflow(pdfs, tmp_path, capsys):
     code, out, _ = cli(capsys, "convert", pdfs / "company.pdf", "-o", tmp_path, "--json")
     result = json.loads(out)
     assert code == 0 and result["valid"] and result["tokenizer"]["exact"] is False
-    package = result["package"]
+    package = result["bundle"]
 
     code, out, _ = cli(capsys, "search", "registration requirements", "--json")
     assert code == 0 and json.loads(out)["hits"][0]["document"] == "company.pdf"
-    code, out, _ = cli(capsys, "search", "passport", "--package", package)
+    code, out, _ = cli(capsys, "search", "passport", "--bundle", package)
     assert code == 0 and "p. 1" in out and "okf://" in out
     code, out, _ = cli(capsys, "inspect", package)
     assert code == 0 and "2.1 Directors" in out
@@ -66,7 +66,7 @@ def test_errors_have_codes_and_hints(pdfs, tmp_path, capsys):
 
 def test_invalid_package_exits_with_1(pdfs, tmp_path, capsys):
     cli(capsys, "convert", pdfs / "image.pdf", "-o", tmp_path, "-q")
-    (tmp_path / "image.okf" / "entities.json").write_text("[]")
+    (tmp_path / "image.okf" / ".pdf2okf" / "entities.json").write_text("[]")
     code, out, _ = cli(capsys, "validate", tmp_path / "image.okf")
     assert code == 1 and out.startswith("INVALID")
 
@@ -82,7 +82,7 @@ def test_batch_continues_after_a_failure(pdfs, tmp_path, capsys):
 
 def test_doctor(capsys):
     code, out, _ = cli(capsys, "doctor", "--json")
-    assert code == 0 and json.loads(out)["okf_spec"] == "1.0.0"
+    assert code == 0 and json.loads(out)["okf_version"] == "0.3"
 
 
 # --- dashboard ------------------------------------------------------------------------------------

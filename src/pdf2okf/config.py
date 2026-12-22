@@ -16,7 +16,7 @@ DEFAULT_MAX_PAGES = 10_000
 
 
 def data_home(env: Mapping[str, str] | None = None) -> Path:
-    """Where the search library lives. Nothing is written elsewhere except the packages themselves."""
+    """Where the search library lives. Nothing is written elsewhere except the bundles themselves."""
     value = (env if env is not None else os.environ).get("PDF2OKF_HOME")
     return Path(value).expanduser() if value else Path.home() / ".pdf2okf"
 

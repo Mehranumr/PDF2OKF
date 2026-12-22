@@ -12,7 +12,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel
 
-from ..compiler.package import OkfPackage
+from ..compiler.package import MANIFEST_FILE, OkfPackage
 from ..config import data_home
 from ..errors import InputError, PackageError, Pdf2OkfError
 from ..logs import get_logger
@@ -114,7 +114,7 @@ def _like(value: str) -> str:
 
 
 def _stamp(package: Path) -> str:
-    info = (package / "manifest.json").stat()
+    info = (package / MANIFEST_FILE).stat()
     return f"{info.st_mtime_ns}-{info.st_size}"
 
 
@@ -226,7 +226,7 @@ class Library:
         return self.db.execute("DELETE FROM documents WHERE document_id = ?", (document_id,)).rowcount
 
     def remove(self, document: str) -> str:
-        """Forget a document. Its package on disk is not touched."""
+        """Forget a document. Its bundle on disk is not touched."""
         row = self.find(document)
         with self.db:
             self._delete(row.document_id)
@@ -271,7 +271,7 @@ class Library:
                     self.add(package)
             except (OSError, PackageError) as exc:
                 log.debug("package unavailable", extra={"package": str(path), "error": str(exc)})
-                notes.append(f"{row['title']}: the package is missing or damaged ({path}). Showing indexed text.")
+                notes.append(f"{row['title']}: the bundle is missing or damaged ({path}). Showing indexed text.")
         return notes
 
     # --- search --------------------------------------------------------------------------------

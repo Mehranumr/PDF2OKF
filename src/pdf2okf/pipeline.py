@@ -1,4 +1,4 @@
-"""PDF to OKF package, end to end."""
+"""PDF to Open Knowledge Format bundle, end to end."""
 
 from __future__ import annotations
 
@@ -9,13 +9,21 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import OKF_SPEC_VERSION, __version__
+from . import DATA_VERSION, OKF_VERSION, __version__
 from .chunking.semantic import build_chunks
-from .compiler import markdown
+from .compiler.concepts import BundleWriter, FileNames, log_text, table_title
+from .compiler.markdown import full_text_markdown
 from .compiler.package import (
     CHUNKS_FILE,
+    DATA,
+    ENTITIES_FILE,
+    FULL_TEXT_FILE,
+    INDEX_FILE,
+    KNOWLEDGE_FILE,
+    MANIFEST_FILE,
     PAGE_SEPARATOR,
     RAW_TEXT_FILE,
+    RELATIONSHIPS_FILE,
     SOURCE_FILE,
     OkfPackage,
     record_files,
@@ -98,20 +106,14 @@ class _ChunkLocator:
 
 
 def _summary(section: Section, facts: list[Fact], count: Callable[[str], int]) -> str:
-    """Up to two key sentences, copied. Falls back to the opening sentence."""
+    """The key sentence, copied. Falls back to the opening sentence."""
     ranked = sorted(
         (f for f in facts if f.kind != "table_row" and f.origin == "extracted" and len(f.evidence) == 1),
         key=lambda f: -_WEIGHTS.get(f.kind, 0),
     )
-    chosen: list[Fact] = []
-    used = 0
     for fact in ranked:
-        cost = count(fact.statement)
-        if len(chosen) < 2 and used + cost <= SUMMARY_TOKENS:
-            chosen.append(fact)
-            used += cost
-    if chosen:
-        return " ".join(f.statement for f in sorted(chosen, key=lambda f: f.id))
+        if count(fact.statement) <= SUMMARY_TOKENS:
+            return fact.statement
     for passage in section.passages:
         if passage.block.kind == "paragraph":
             first = split_sentences(passage.text)[:1]
@@ -144,7 +146,7 @@ def convert(
     force: bool = False,
     progress: Progress | None = None,
 ) -> ConvertResult:
-    """Convert one PDF and return the finished package."""
+    """Convert one PDF and return the finished bundle."""
     source, options = Path(source), options or ConvertOptions()
     if options.document_type is not None and options.document_type not in DOCUMENT_TYPES:
         raise InputError(
@@ -157,6 +159,9 @@ def convert(
     target = resolve_output(source, Path(output) if output is not None else None)
 
     with staged_package(target, force) as root:
+        old_log = target / "log.md"
+        history = old_log.read_text(encoding="utf-8") if old_log.is_file() else None
+        names = FileNames()
         # Work from a private copy, so checksum and content always belong together.
         copy = root / SOURCE_FILE
         copy.parent.mkdir(parents=True)
@@ -190,19 +195,19 @@ def convert(
                 identifier = f"tbl-{len(tables) + 1:04d}"
                 table_ids[id(passage.block)] = identifier
                 cells = [c for row in table.rows for c in row]
-                tables.append(
-                    TableRecord(
-                        id=identifier,
-                        caption=table.caption,
-                        section_id=section.id,
-                        page=passage.block.page,
-                        rows=len(table.rows),
-                        columns=len(table.header),
-                        file=f"tables/{identifier}.md",
-                        data_file=f"tables/{identifier}.json",
-                        empty_cell_ratio=round(sum(not c for c in cells) / len(cells), 3) if cells else 0.0,
-                    )
+                entry = TableRecord(
+                    id=identifier,
+                    caption=table.caption,
+                    section_id=section.id,
+                    page=passage.block.page,
+                    rows=len(table.rows),
+                    columns=len(table.header),
+                    file="",
+                    data_file=f"{DATA}/tables/{identifier}.json",
+                    empty_cell_ratio=round(sum(not c for c in cells) / len(cells), 3) if cells else 0.0,
                 )
+                entry.file = names.new("tables", table_title(entry), identifier)
+                tables.append(entry)
                 data = TableFile(
                     id=identifier,
                     document_id=document_id,
@@ -212,7 +217,7 @@ def convert(
                     header=table.header,
                     rows=table.rows,
                 )
-                write_json(root, f"tables/{identifier}.json", data)
+                write_json(root, entry.data_file, data)
                 drafts += table_facts(section, passage, identifier, locate, quality)
 
         index = EntityIndex()
@@ -257,7 +262,7 @@ def convert(
                 token_count=tokens_by_section[s.id],
                 summary=_summary(s, facts_by_section.get(s.id, []), tokenizer.count),
                 interpretation=llm.interpretations.get(s.id),
-                file=f"sections/{s.id}.md",
+                file=names.new("sections", s.title, s.id),
                 chunk_ids=chunk_ids.get(s.id, []),
                 table_ids=[t.id for t in tables if t.section_id == s.id],
             )
@@ -297,7 +302,8 @@ def convert(
         kind, kind_confidence = (options.document_type, 1.0) if options.document_type else classify(title, sample)
         statuses = Counter[str](p.status for p in document.pages)
         manifest = Manifest(
-            okf_spec_version=OKF_SPEC_VERSION,
+            data_version=DATA_VERSION,
+            okf_version=OKF_VERSION,
             generator=f"pdf2okf/{__version__}",
             document_id=document_id,
             title=title,
@@ -343,30 +349,40 @@ def convert(
             PAGE_SEPARATOR.join(p.raw_text.replace(PAGE_SEPARATOR, " ") for p in document.pages),
         )
         write_text(root, CHUNKS_FILE, "".join(c.model_dump_json() + "\n" for c in chunks))
-        write_json(root, "knowledge.json", KnowledgeFile(document_id=document_id, facts=facts))
+        write_json(root, KNOWLEDGE_FILE, KnowledgeFile(document_id=document_id, facts=facts))
         write_json(
             root,
-            "entities.json",
+            ENTITIES_FILE,
             EntitiesFile(document_id=document_id, entities=list(index.entities.values())),
         )
         write_json(
             root,
-            "relationships.json",
+            RELATIONSHIPS_FILE,
             RelationshipsFile(document_id=document_id, relationships=relationships),
         )
-        write_json(root, "index.json", index_file)
-        for section, record in zip(sections, records, strict=True):
-            write_text(root, record.file, markdown.section_markdown(section, record, manifest, table_ids))
         blocks = {table_ids[id(p.block)]: p.block.table for s in sections for p in s.passages if p.block.table}
-        for record_ in tables:
-            block = blocks[record_.id]
-            write_text(root, record_.file, markdown.table_file_markdown(record_, block.header, block.rows, manifest))
-        write_text(root, "document.md", markdown.document_markdown(sections, manifest, table_ids))
-        write_text(root, "index.md", markdown.index_markdown(manifest, index_file))
+        index_file.concepts = BundleWriter(
+            root,
+            manifest,
+            index_file,
+            sections,
+            blocks,
+            table_ids,
+            facts,
+            list(index.entities.values()),
+            relationships,
+            chunks,
+            names,
+        ).write()
+        manifest.counts.concepts = len(index_file.concepts)
+        write_text(root, "log.md", log_text(manifest, history))
+        write_text(root, FULL_TEXT_FILE, full_text_markdown(sections, manifest, table_ids))
+        write_json(root, INDEX_FILE, index_file)
         if not options.include_original:
             copy.unlink()
+            copy.parent.rmdir()
         manifest.files = record_files(root)
-        write_json(root, "manifest.json", manifest)
+        write_json(root, MANIFEST_FILE, manifest)
         if options.optimize:
             optimize_package(OkfPackage(root), options.tokenizer, options.token_budget)
     package = OkfPackage(target)

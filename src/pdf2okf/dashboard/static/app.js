@@ -114,7 +114,7 @@ const tabs = {
   Metadata: async (id) => {
     const m = (await get(`/api/documents/${id}/overview`)).manifest;
     const rows = [["ID", m.document_id], ["Source", m.source.filename], ["SHA-256", m.source.sha256], ["Engine", `${m.extraction.name} ${m.extraction.version}`],
-      ["OCR", m.extraction.ocr_engine || "not used"], ["Processed", m.processed_at], ["Generator", m.generator], ["OKF version", m.okf_spec_version],
+      ["OCR", m.extraction.ocr_engine || "not used"], ["Processed", m.processed_at], ["Generator", m.generator], ["OKF version", m.okf_version],
       ...Object.entries(m.source.metadata).map(([k, v]) => [`PDF ${k}`, v])];
     return [table([{ name: "Field", value: (r) => r[0] }, { name: "Value", value: (r) => r[1] }], rows)];
   },

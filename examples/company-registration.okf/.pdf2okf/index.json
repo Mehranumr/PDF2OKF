@@ -1,0 +1,392 @@
+{
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "pages": [
+  {
+   "page": 1,
+   "status": "ok",
+   "char_count": 1674,
+   "ocr_confidence": null,
+   "error": null,
+   "section_ids": [
+    "sec-0001",
+    "sec-0002",
+    "sec-0003",
+    "sec-0004",
+    "sec-0005",
+    "sec-0006",
+    "sec-0007"
+   ],
+   "chunk_ids": [
+    "chk-00001",
+    "chk-00002",
+    "chk-00003",
+    "chk-00004",
+    "chk-00005",
+    "chk-00006",
+    "chk-00007"
+   ]
+  },
+  {
+   "page": 2,
+   "status": "ok",
+   "char_count": 731,
+   "ocr_confidence": null,
+   "error": null,
+   "section_ids": [
+    "sec-0007",
+    "sec-0008",
+    "sec-0009"
+   ],
+   "chunk_ids": [
+    "chk-00007",
+    "chk-00008",
+    "chk-00009"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-0001",
+   "title": "Front matter",
+   "level": 1,
+   "number": null,
+   "path": [
+    "Front matter"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 32,
+   "summary": "Issued by the Examplia Business Registry (EBR) on 15 January 2025.",
+   "interpretation": null,
+   "file": "sections/front-matter.md",
+   "chunk_ids": [
+    "chk-00001"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0002",
+   "title": "1. Introduction",
+   "level": 1,
+   "number": "1",
+   "path": [
+    "1. Introduction"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 33,
+   "summary": "Every company must be registered before it starts trading.",
+   "interpretation": null,
+   "file": "sections/1-introduction.md",
+   "chunk_ids": [
+    "chk-00002"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0003",
+   "title": "1.1 Definitions",
+   "level": 2,
+   "number": "1.1",
+   "path": [
+    "1. Introduction",
+    "1.1 Definitions"
+   ],
+   "parent_id": "sec-0002",
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 64,
+   "summary": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members.",
+   "interpretation": null,
+   "file": "sections/1-1-definitions.md",
+   "chunk_ids": [
+    "chk-00003"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0004",
+   "title": "2. Registration Requirements",
+   "level": 1,
+   "number": "2",
+   "path": [
+    "2. Registration Requirements"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 100,
+   "summary": "The application must be filed within 30 days of the date of incorporation.",
+   "interpretation": null,
+   "file": "sections/2-registration-requirements.md",
+   "chunk_ids": [
+    "chk-00004"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0005",
+   "title": "2.1 Directors",
+   "level": 2,
+   "number": "2.1",
+   "path": [
+    "2. Registration Requirements",
+    "2.1 Directors"
+   ],
+   "parent_id": "sec-0004",
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 34,
+   "summary": "A private company must have at least one director who is a natural person aged 18 or over.",
+   "interpretation": null,
+   "file": "sections/2-1-directors.md",
+   "chunk_ids": [
+    "chk-00005"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0006",
+   "title": "3. Processing Time",
+   "level": 1,
+   "number": "3",
+   "path": [
+    "3. Processing Time"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 34,
+   "summary": "The EBR may refuse an application that is incomplete.",
+   "interpretation": null,
+   "file": "sections/3-processing-time.md",
+   "chunk_ids": [
+    "chk-00006"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0007",
+   "title": "4. Fees",
+   "level": 1,
+   "number": "4",
+   "path": [
+    "4. Fees"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 2,
+   "token_count": 92,
+   "summary": "The fees below apply from 1 February 2025.",
+   "interpretation": null,
+   "file": "sections/4-fees.md",
+   "chunk_ids": [
+    "chk-00007"
+   ],
+   "table_ids": [
+    "tbl-0001"
+   ]
+  },
+  {
+   "id": "sec-0008",
+   "title": "5. Annual Obligations",
+   "level": 1,
+   "number": "5",
+   "path": [
+    "5. Annual Obligations"
+   ],
+   "parent_id": null,
+   "page_start": 2,
+   "page_end": 2,
+   "token_count": 76,
+   "summary": "Every registered company must file an annual return by 31 March each year.",
+   "interpretation": null,
+   "file": "sections/5-annual-obligations.md",
+   "chunk_ids": [
+    "chk-00008"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0009",
+   "title": "6. Contact",
+   "level": 1,
+   "number": "6",
+   "path": [
+    "6. Contact"
+   ],
+   "parent_id": null,
+   "page_start": 2,
+   "page_end": 2,
+   "token_count": 29,
+   "summary": "Questions can be sent to help@ebr.example or submitted at https://www.ebr.example/contact.",
+   "interpretation": null,
+   "file": "sections/6-contact.md",
+   "chunk_ids": [
+    "chk-00009"
+   ],
+   "table_ids": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-0001",
+   "caption": "Table 1: Registration fees",
+   "section_id": "sec-0007",
+   "page": 2,
+   "rows": 3,
+   "columns": 4,
+   "file": "tables/table-1-registration-fees.md",
+   "data_file": ".pdf2okf/tables/tbl-0001.json",
+   "empty_cell_ratio": 0.0
+  }
+ ],
+ "concepts": [
+  {
+   "file": "document.md",
+   "type": "Document",
+   "title": "Company Registration Guide",
+   "description": "Government document of 2 page(s), with its outline."
+  },
+  {
+   "file": "sections/front-matter.md",
+   "type": "Document Section",
+   "title": "Front matter",
+   "description": "Issued by the Examplia Business Registry (EBR) on 15 January 2025."
+  },
+  {
+   "file": "sections/1-introduction.md",
+   "type": "Document Section",
+   "title": "1. Introduction",
+   "description": "Every company must be registered before it starts trading."
+  },
+  {
+   "file": "sections/1-1-definitions.md",
+   "type": "Document Section",
+   "title": "1.1 Definitions",
+   "description": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members."
+  },
+  {
+   "file": "sections/2-registration-requirements.md",
+   "type": "Document Section",
+   "title": "2. Registration Requirements",
+   "description": "The application must be filed within 30 days of the date of incorporation."
+  },
+  {
+   "file": "sections/2-1-directors.md",
+   "type": "Document Section",
+   "title": "2.1 Directors",
+   "description": "A private company must have at least one director who is a natural person aged 18 or over."
+  },
+  {
+   "file": "sections/3-processing-time.md",
+   "type": "Document Section",
+   "title": "3. Processing Time",
+   "description": "The EBR may refuse an application that is incomplete."
+  },
+  {
+   "file": "sections/4-fees.md",
+   "type": "Document Section",
+   "title": "4. Fees",
+   "description": "The fees below apply from 1 February 2025."
+  },
+  {
+   "file": "sections/5-annual-obligations.md",
+   "type": "Document Section",
+   "title": "5. Annual Obligations",
+   "description": "Every registered company must file an annual return by 31 March each year."
+  },
+  {
+   "file": "sections/6-contact.md",
+   "type": "Document Section",
+   "title": "6. Contact",
+   "description": "Questions can be sent to help@ebr.example or submitted at https://www.ebr.example/contact."
+  },
+  {
+   "file": "tables/table-1-registration-fees.md",
+   "type": "Table",
+   "title": "Table 1: Registration fees",
+   "description": "Table on p. 2 with 3 row(s): Service, Online fee, Paper fee, Processing time."
+  },
+  {
+   "file": "definitions/private-company.md",
+   "type": "Definition",
+   "title": "Private company",
+   "description": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members."
+  },
+  {
+   "file": "definitions/beneficial-owner.md",
+   "type": "Definition",
+   "title": "Beneficial owner",
+   "description": "\"Beneficial owner\" means a natural person who holds, directly or indirectly, at least 25% of the voting rights."
+  },
+  {
+   "file": "definitions/registered-office.md",
+   "type": "Definition",
+   "title": "Registered office",
+   "description": "Registered office means the address in Examplia to which official notices are sent."
+  },
+  {
+   "file": "requirements/1-introduction.md",
+   "type": "Requirements",
+   "title": "Requirements: 1. Introduction",
+   "description": "1 requirement from section 1. Introduction."
+  },
+  {
+   "file": "requirements/2-registration-requirements.md",
+   "type": "Requirements",
+   "title": "Requirements: 2. Registration Requirements",
+   "description": "5 requirements, 1 prohibition, 1 permission from section 2. Registration Requirements."
+  },
+  {
+   "file": "requirements/2-1-directors.md",
+   "type": "Requirements",
+   "title": "Requirements: 2.1 Directors",
+   "description": "1 requirement, 1 prohibition from section 2.1 Directors."
+  },
+  {
+   "file": "requirements/3-processing-time.md",
+   "type": "Requirements",
+   "title": "Requirements: 3. Processing Time",
+   "description": "1 permission from section 3. Processing Time."
+  },
+  {
+   "file": "requirements/5-annual-obligations.md",
+   "type": "Requirements",
+   "title": "Requirements: 5. Annual Obligations",
+   "description": "2 requirements from section 5. Annual Obligations."
+  },
+  {
+   "file": "organizations/examplia-business-registry.md",
+   "type": "Organization",
+   "title": "Examplia Business Registry",
+   "description": "Organization named 7 time(s) in the document, also written EBR."
+  },
+  {
+   "file": "laws/companies-act-2017.md",
+   "type": "Law",
+   "title": "Companies Act, 2017",
+   "description": "Law named 1 time(s) in the document."
+  }
+ ],
+ "running_lines": [
+  {
+   "text": "Republic of Examplia - Business Registry",
+   "pages": [
+    1,
+    2
+   ],
+   "position": "header"
+  },
+  {
+   "text": "Page 1",
+   "pages": [
+    1,
+    2
+   ],
+   "position": "footer"
+  }
+ ]
+}

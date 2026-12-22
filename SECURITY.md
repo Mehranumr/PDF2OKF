@@ -6,13 +6,13 @@ Use **Security > Report a vulnerability** on the [GitHub repository](https://git
 
 ## What PDF2OKF protects against
 
-PDFs and packages are treated as untrusted.
+PDFs and bundles are treated as untrusted.
 
 | Risk | Measure |
 |---|---|
 | Active content in PDFs | JavaScript, launch actions and embedded files are never run or extracted; a warning says they exist |
 | Oversized input | Limits on file size, page count, rendered pixels and OCR time |
-| Path traversal in packages | Every path is resolved and must stay inside the package |
+| Path traversal in bundles | Every path is resolved and must stay inside the bundle |
 | Overwriting files | Nothing is replaced without `--force`, and only folders PDF2OKF wrote |
 | Command injection | Programs are started with argument lists, never through a shell |
 | Search syntax and SQL injection | Queries are quoted and bound as parameters |
@@ -27,7 +27,7 @@ Nothing leaves your computer by default. Exceptions, all optional:
 - `PDF2OKF_EMBEDDER` and `PDF2OKF_QDRANT_URL` send text or vectors to the services you configure.
 - `docling` and `tiktoken` download models or vocabularies on first use. The plugin installs Python packages from PyPI.
 
-Keys are read from the environment and never written to packages or logs. Packages contain the document's text and, unless you use `--no-original`, the PDF itself: protect them like the original. The library in `~/.pdf2okf` also contains the text.
+Keys are read from the environment and never written to bundles or logs. Bundles contain the document's text and, unless you use `--no-original`, the PDF itself: protect them like the original. The library in `~/.pdf2okf` also contains the text.
 
 ## What it cannot prevent
 

@@ -20,6 +20,7 @@ _DEFINITION = re.compile(
     r"(?:means|shall mean|refers to|is defined as|are defined as|denotes)\b",
     re.I,
 )
+_NOT_A_TERM = {"this", "that", "these", "those", "it", "which", "what", "there", "they", "he", "she", "we", "and", "or"}
 _PROHIBITION = re.compile(
     r"\b(?:must|shall|may|should|can) not\b|\bcannot\b|\b(?:is|are) (?:strictly )?(?:prohibited|forbidden)\b"
     r"|\bnot (?:permitted|allowed)\b|\bno (?:person|employee|company|party|one) (?:shall|may|must)\b",
@@ -77,7 +78,11 @@ class DraftFact:
 def classify_sentence(sentence: str) -> tuple[str | None, str | None]:
     """The fact kind and, for definitions, the defined term."""
     definition = _DEFINITION.match(sentence)
-    if definition and len(definition["term"].split()) <= 7:
+    if (
+        definition
+        and len(definition["term"].split()) <= 7
+        and definition["term"].split()[0].casefold() not in _NOT_A_TERM
+    ):
         return "definition", re.sub(r"^(?:an?|the) ", "", definition["term"].strip(), flags=re.I)
     if _PROHIBITION.search(sentence):
         return "prohibition", None

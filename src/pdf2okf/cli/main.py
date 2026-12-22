@@ -1,6 +1,6 @@
 """Command-line interface. Results go to stdout, messages to stderr.
 
-Exit codes: 0 success, 1 a package is invalid, 2 wrong usage or input, 3 any other failure.
+Exit codes: 0 success, 1 a bundle is invalid, 2 wrong usage or input, 3 any other failure.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
 
-from .. import OKF_SPEC_VERSION, __version__
+from .. import OKF_VERSION, __version__
 from ..config import DEFAULT_MAX_FILE_MB, DEFAULT_MAX_PAGES, ConvertOptions, data_home
 from ..errors import InputError, Pdf2OkfError
 from ..logs import configure, get_logger
@@ -68,7 +68,7 @@ def cmd_convert(args: argparse.Namespace) -> int:
         results.append(
             {
                 "source": name,
-                "package": str(package.path),
+                "bundle": str(package.path),
                 "document_id": manifest.document_id,
                 "title": manifest.title,
                 "status": manifest.status,
@@ -86,8 +86,8 @@ def cmd_convert(args: argparse.Namespace) -> int:
                 f"Converted {source.name} -> {package.path}",
                 f"  {manifest.title} [{manifest.document_type}, {manifest.language}, {manifest.page_count} page(s)], "
                 f"status {manifest.status}, {seconds:.1f} s",
-                f"  {c.sections} sections, {c.chunks} chunks, {c.tables} tables, "
-                f"{c.facts} facts, {c.entities} entities",
+                f"  {c.concepts} concepts (OKF {manifest.okf_version}), "
+                f"including {c.sections} sections and {c.tables} tables; {c.facts} facts",
             ]
             lines += [f"  Warning: {w}" for w in manifest.warnings]
             lines.append(
@@ -113,15 +113,16 @@ def cmd_inspect(args: argparse.Namespace) -> int:
         lines = [
             f"{m['title']}",
             f"  ID          {m['document_id']}",
-            f"  Package     {data['package']}",
+            f"  Bundle      {data['package']}",
             f"  Source      {m['source']['filename']} ({m['source']['size_bytes']:,} bytes)",
             f"  Type        {m['document_type']} (confidence {m['document_type_confidence']})",
             f"  Language    {m['language']}",
             f"  Pages       {m['page_count']} {m['extraction']['pages_by_status']}",
             f"  Engine      {m['extraction']['name']} {m['extraction']['version']}"
             + (f", {m['extraction']['ocr_engine']}" if m["extraction"]["ocr_engine"] else ""),
-            f"  Processed   {m['processed_at']} by {m['generator']} (OKF {m['okf_spec_version']})",
+            f"  Processed   {m['processed_at']} by {m['generator']} (OKF {m['okf_version']})",
             f"  Status      {m['status']}",
+            f"  Concepts    {data['concepts_by_type']}",
             f"  Facts       {data['facts_by_kind']}",
         ]
         if m.get("llm"):
@@ -195,7 +196,10 @@ def cmd_validate(args: argparse.Namespace) -> int:
     from ..service import open_package
     from ..validation.validator import validate_package
 
-    report = validate_package(open_package(args.package).path)
+    path = Path(args.package)
+    # Any OKF bundle can be checked, also one that pdf2okf did not make.
+    direct = path.is_dir() and (path / "index.md").is_file()
+    report = validate_package(path if direct else open_package(args.package).path)
     data = report.model_dump(mode="json")
 
     def text() -> str:
@@ -214,6 +218,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_optimize(args: argparse.Namespace) -> int:
+    from ..compiler.package import COMPACT_FILE
     from ..optimization.optimizer import optimize_package
     from ..service import open_package
 
@@ -223,7 +228,7 @@ def cmd_optimize(args: argparse.Namespace) -> int:
     report = optimize_package(package, args.tokenizer, args.token_budget)
 
     def text() -> str:
-        lines = [f"Wrote {package.path / 'compact.md'}", *_token_lines(report), f"  {report.tokenizer.note}"]
+        lines = [f"Wrote {package.path / COMPACT_FILE}", *_token_lines(report), f"  {report.tokenizer.note}"]
         removed = [d for d in report.duplicates if d.removed]
         lines.append(
             f"Duplicates: {sum(len(d.duplicate_pages) for d in removed)} paragraph(s) removed, "
@@ -233,10 +238,11 @@ def cmd_optimize(args: argparse.Namespace) -> int:
         lines.append(f"Numbers and dates kept: {kept} of {total}")
         if report.omitted_chunk_ids:
             lines.append(
-                f"Left out to meet the budget: {len(report.omitted_chunk_ids)} chunk(s); document.md has everything"
+                f"Left out to meet the budget: {len(report.omitted_chunk_ids)} chunk(s); "
+                "the full text (read --full) has everything"
             )
         elif report.missing_values:
-            lines.append(f"Not in compact.md: {', '.join(report.missing_values[:10])}")
+            lines.append(f"Not in the compact text: {', '.join(report.missing_values[:10])}")
         lines.append("Context windows:")
         lines += [f"  {c.window:>9,}  {c.recommendation}" for c in report.context_recommendations]
         return "\n".join(lines)
@@ -279,7 +285,7 @@ def cmd_read(args: argparse.Namespace) -> int:
     from ..service import open_package, read_part
 
     pages = args.page or (None, None)
-    print(read_part(open_package(args.package), args.section, pages[0], pages[1], args.chunk, args.table))
+    print(read_part(open_package(args.package), args.section, pages[0], pages[1], args.chunk, args.table, args.whole))
     return 0
 
 
@@ -289,7 +295,7 @@ def cmd_index(args: argparse.Namespace) -> int:
 
     with Library() as library:
         if args.remove:
-            print(f"Removed {library.remove(args.package)} from the library. The package itself was not deleted.")
+            print(f"Removed {library.remove(args.package)} from the library. The bundle itself was not deleted.")
         else:
             package = OkfPackage(args.package)
             library.add(package)
@@ -306,7 +312,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     tesseract = find_tesseract()
     data: dict[str, Any] = {
         "pdf2okf": __version__,
-        "okf_spec": OKF_SPEC_VERSION,
+        "okf_version": OKF_VERSION,
         "python": sys.version.split()[0],
         "pymupdf": str(pymupdf.VersionBind),
         "sqlite": sqlite3.sqlite_version,
@@ -361,8 +367,10 @@ def cmd_mcp(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="pdf2okf", description="Turn PDFs into source-traceable knowledge packages.")
-    parser.add_argument("--version", action="version", version=f"pdf2okf {__version__} (OKF {OKF_SPEC_VERSION})")
+    parser = argparse.ArgumentParser(prog="pdf2okf", description="Convert PDFs to Open Knowledge Format (OKF) bundles.")
+    parser.add_argument(
+        "--version", action="version", version=f"pdf2okf {__version__} (Open Knowledge Format {OKF_VERSION})"
+    )
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("-v", "--verbose", action="count", default=0, help="more messages (-vv for debugging)")
     common.add_argument("-q", "--quiet", action="store_const", const=-1, dest="verbose", help="errors only")
@@ -380,10 +388,10 @@ def build_parser() -> argparse.ArgumentParser:
         sub.set_defaults(run=run, json=False)
         return sub
 
-    p = add("convert", cmd_convert, "Convert PDFs to OKF packages")
+    p = add("convert", cmd_convert, "Convert PDFs to Open Knowledge Format bundles")
     p.add_argument("input", nargs="+", help="PDF file(s)")
-    p.add_argument("-o", "--output", help="folder for the package, or a path ending in .okf (default: next to the PDF)")
-    p.add_argument("-f", "--force", action="store_true", help="replace an existing package")
+    p.add_argument("-o", "--output", help="folder for the bundle, or a path ending in .okf (default: next to the PDF)")
+    p.add_argument("-f", "--force", action="store_true", help="replace an existing bundle")
     p.add_argument("--engine", choices=("pymupdf", "docling"), help="extraction engine (default: pymupdf)")
     p.add_argument("--ocr", choices=("auto", "off", "force"), help="auto reads scanned pages only (default)")
     p.add_argument(
@@ -395,7 +403,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ocr-dpi", type=int, help="OCR resolution (default: 300)")
     p.add_argument("--language", help="document language code, if detection is wrong")
     p.add_argument("--type", dest="document_type", choices=DOCUMENT_TYPES, help="document type, if detection is wrong")
-    p.add_argument("--token-budget", type=int, help="largest size of compact.md in tokens")
+    p.add_argument("--token-budget", type=int, help="largest size of the compact text in tokens")
     p.add_argument("--chunk-tokens", type=int, help="preferred chunk size (default: 400)")
     p.add_argument("--max-chunk-tokens", type=int, help="largest chunk size (default: 800)")
     p.add_argument("--tokenizer", help="heuristic (default) or tiktoken:<encoding>")
@@ -412,21 +420,21 @@ def build_parser() -> argparse.ArgumentParser:
         dest="include_original",
         action="store_const",
         const=False,
-        help="do not copy the PDF into the package",
+        help="do not copy the PDF into the bundle",
     )
     p.add_argument(
         "--no-optimize",
         dest="optimize",
         action="store_const",
         const=False,
-        help="skip compact.md and the token report",
+        help="skip the compact text and the token report",
     )
     p.add_argument("--no-index", action="store_true", help="do not add the document to the search library")
     p.add_argument("--max-file-mb", type=int, help=f"size limit (default: {DEFAULT_MAX_FILE_MB})")
     p.add_argument("--max-pages", type=int, help=f"page limit (default: {DEFAULT_MAX_PAGES})")
 
-    package_help = "package folder, or the ID, file name or title of a converted document"
-    p = add("inspect", cmd_inspect, "Show what is in a package")
+    package_help = "bundle folder, or the ID, file name or title of a converted document"
+    p = add("inspect", cmd_inspect, "Show what is in a bundle")
     p.add_argument("package", help=package_help)
     p.add_argument("--all", action="store_true", help="list every section")
 
@@ -434,7 +442,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("query")
     p.add_argument("--mode", choices=("fulltext", "keyword", "semantic"), default="fulltext")
     p.add_argument("-n", "--limit", type=int, default=5, help="number of results (default: 5)")
-    p.add_argument("--package", help="search only this package folder, without the library")
+    p.add_argument("--bundle", dest="package", help="search only this bundle folder, without the library")
     p.add_argument("--document", help="ID, file name or part of the title")
     p.add_argument("--section", help="section ID or part of its title")
     p.add_argument("--page", type=_page_range, help="page or range, e.g. 5 or 5-8")
@@ -449,25 +457,27 @@ def build_parser() -> argparse.ArgumentParser:
     part.add_argument("--page", type=_page_range, help="page or range, as raw text")
     part.add_argument("--chunk", help="chunk ID")
     part.add_argument("--table", help="table ID")
+    part.add_argument("--full", dest="whole", action="store_const", const="full", help="the whole text")
+    part.add_argument("--compact", dest="whole", action="store_const", const="compact", help="without duplicates")
 
-    p = add("validate", cmd_validate, "Check a package")
+    p = add("validate", cmd_validate, "Check a bundle against the Open Knowledge Format and the source text")
     p.add_argument("package", help=package_help)
     p.add_argument("--strict", action="store_true", help="treat warnings as failures")
     p.add_argument("--report", metavar="FILE", help="also write the report as JSON")
 
-    p = add("optimize", cmd_optimize, "Rebuild compact.md and measure tokens")
+    p = add("optimize", cmd_optimize, "Rebuild the compact text and measure tokens")
     p.add_argument("package", help=package_help)
-    p.add_argument("--token-budget", type=int, help="largest size of compact.md in tokens")
+    p.add_argument("--token-budget", type=int, help="largest size of the compact text in tokens")
     p.add_argument("--tokenizer", help="heuristic or tiktoken:<encoding> (default: as converted)")
 
     add("stats", cmd_stats, "Summarize the library")
     p = add(
         "index",
         cmd_index,
-        "Add an existing package to the library, or remove a document from it",
+        "Add an existing bundle to the library, or remove a document from it",
         json_output=False,
     )
-    p.add_argument("package", help="package folder (with --remove: ID, file name or title)")
+    p.add_argument("package", help="bundle folder (with --remove: ID, file name or title)")
     p.add_argument("--remove", action="store_true", help="forget the document; files are not deleted")
     add("doctor", cmd_doctor, "Show what is installed and working")
     p = add("dashboard", cmd_dashboard, "Open the local dashboard", json_output=False)
