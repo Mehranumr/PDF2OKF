@@ -1,0 +1,6 @@
+# LF everywhere: shell scripts need it, and package checksums must match on every system.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+# Package files are checksummed, so their bytes must never be rewritten.
+examples/*.okf/** -text

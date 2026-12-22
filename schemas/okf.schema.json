@@ -1,0 +1,1426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Mehranumr/PDF2OKF/schemas/okf-1.0.0.schema.json",
+  "title": "Optimized Knowledge Format 1.0.0",
+  "description": "Validate one package file against '#/properties/<file name>', or an object that maps file names to parsed contents against the whole schema.",
+  "type": "object",
+  "properties": {
+    "manifest.json": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "knowledge.json": {
+      "$ref": "#/$defs/KnowledgeFile"
+    },
+    "entities.json": {
+      "$ref": "#/$defs/EntitiesFile"
+    },
+    "relationships.json": {
+      "$ref": "#/$defs/RelationshipsFile"
+    },
+    "index.json": {
+      "$ref": "#/$defs/IndexFile"
+    },
+    "optimization.json": {
+      "$ref": "#/$defs/OptimizationReport"
+    },
+    "tables/*.json": {
+      "$ref": "#/$defs/TableFile"
+    },
+    "chunks/chunks.jsonl#line": {
+      "$ref": "#/$defs/Chunk"
+    }
+  },
+  "$defs": {
+    "Chunk": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^chk-\\d{5,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "source_document": {
+          "title": "Source Document",
+          "type": "string"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "section_path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "page_start": {
+          "minimum": 1,
+          "title": "Page Start",
+          "type": "integer"
+        },
+        "page_end": {
+          "minimum": 1,
+          "title": "Page End",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "list",
+            "table",
+            "mixed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "token_count": {
+          "minimum": 0,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "priority": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Priority",
+          "type": "number"
+        },
+        "content_sha256": {
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "duplicate_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Of"
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "source_document",
+        "section_id",
+        "section_title",
+        "section_path",
+        "page_start",
+        "page_end",
+        "kind",
+        "text",
+        "token_count",
+        "content_sha256"
+      ],
+      "title": "Chunk",
+      "type": "object"
+    },
+    "ContextFit": {
+      "additionalProperties": true,
+      "properties": {
+        "window": {
+          "title": "Window",
+          "type": "integer"
+        },
+        "full_document_fits": {
+          "title": "Full Document Fits",
+          "type": "boolean"
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "window",
+        "full_document_fits",
+        "recommendation"
+      ],
+      "title": "ContextFit",
+      "type": "object"
+    },
+    "DuplicateGroup": {
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "enum": [
+            "exact",
+            "near"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "kept": {
+          "title": "Kept",
+          "type": "string"
+        },
+        "kept_page": {
+          "title": "Kept Page",
+          "type": "integer"
+        },
+        "duplicate_pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Duplicate Pages",
+          "type": "array"
+        },
+        "removed": {
+          "description": "Near duplicates that differ in numbers or modality are kept.",
+          "title": "Removed",
+          "type": "boolean"
+        },
+        "similarity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Similarity",
+          "type": "number"
+        },
+        "preview": {
+          "title": "Preview",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "kept",
+        "kept_page",
+        "duplicate_pages",
+        "removed",
+        "similarity",
+        "preview"
+      ],
+      "title": "DuplicateGroup",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "ocr_engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ocr Engine"
+        },
+        "ocr_languages": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ocr Languages"
+        },
+        "pages_by_status": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Pages By Status",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "pages_by_status"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "EntitiesFile": {
+      "additionalProperties": true,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "title": "Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "entities"
+      ],
+      "title": "EntitiesFile",
+      "type": "object"
+    },
+    "Entity": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^ent-\\d{5,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "description": "Known values: organization, law, standard, date, money, percentage, quantity, email, url, phone, term, acronym, person, location, other",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "normalized": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISO date, or 'CUR amount' for money.",
+          "title": "Normalized"
+        },
+        "origin": {
+          "default": "extracted",
+          "enum": [
+            "extracted",
+            "llm"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "mention_count": {
+          "minimum": 1,
+          "title": "Mention Count",
+          "type": "integer"
+        },
+        "mentions": {
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Mentions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "mention_count",
+        "mentions"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "EntityMention": {
+      "additionalProperties": true,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "chunk_id"
+      ],
+      "title": "EntityMention",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": true,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "quote": {
+          "description": "Verbatim source text. For table rows, cells joined with ' | '.",
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^fact-\\d{5,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Known values: definition, requirement, prohibition, permission, numeric, date, table_row, statement",
+          "title": "Kind",
+          "type": "string"
+        },
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "extracted",
+            "llm"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "source_page": {
+          "minimum": 1,
+          "title": "Source Page",
+          "type": "integer"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "table_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table Id"
+        },
+        "confidence": {
+          "description": "Heuristic trust in extraction and classification, not in the claim's truth.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "uncertain": {
+          "default": false,
+          "description": "The source itself hedges the statement.",
+          "title": "Uncertain",
+          "type": "boolean"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "entity_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "topic",
+        "statement",
+        "origin",
+        "source_page",
+        "section_id",
+        "section",
+        "chunk_id",
+        "confidence",
+        "evidence"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "FileRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "FileRecord",
+      "type": "object"
+    },
+    "IndexFile": {
+      "additionalProperties": true,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/PageRecord"
+          },
+          "title": "Pages",
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/SectionRecord"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/$defs/TableRecord"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "running_lines": {
+          "description": "Repeated page headers and footers left out of the content.",
+          "items": {
+            "$ref": "#/$defs/RemovedLine"
+          },
+          "title": "Running Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "pages",
+        "sections",
+        "tables"
+      ],
+      "title": "IndexFile",
+      "type": "object"
+    },
+    "KnowledgeFile": {
+      "additionalProperties": true,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/Fact"
+          },
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "facts"
+      ],
+      "title": "KnowledgeFile",
+      "type": "object"
+    },
+    "LlmInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "calls": {
+          "minimum": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "failures": {
+          "minimum": 0,
+          "title": "Failures",
+          "type": "integer"
+        },
+        "facts_accepted": {
+          "minimum": 0,
+          "title": "Facts Accepted",
+          "type": "integer"
+        },
+        "facts_rejected": {
+          "description": "LLM facts dropped because their quote was not in the source.",
+          "minimum": 0,
+          "title": "Facts Rejected",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "calls",
+        "failures",
+        "facts_accepted",
+        "facts_rejected"
+      ],
+      "title": "LlmInfo",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": true,
+      "properties": {
+        "format": {
+          "const": "optimized-knowledge-format",
+          "default": "optimized-knowledge-format",
+          "title": "Format",
+          "type": "string"
+        },
+        "okf_spec_version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Okf Spec Version",
+          "type": "string"
+        },
+        "generator": {
+          "title": "Generator",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^doc-[0-9a-f]{16}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "document_type": {
+          "description": "Known values: technical, legal, policy, research, manual, government, business, unknown",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "document_type_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Document Type Confidence",
+          "type": "number"
+        },
+        "language": {
+          "description": "ISO 639-1 code of the dominant language, or 'und'.",
+          "title": "Language",
+          "type": "string"
+        },
+        "languages": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Share of pages per language.",
+          "title": "Languages",
+          "type": "object"
+        },
+        "page_count": {
+          "minimum": 1,
+          "title": "Page Count",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceInfo"
+        },
+        "extraction": {
+          "$ref": "#/$defs/EngineInfo"
+        },
+        "processed_at": {
+          "title": "Processed At",
+          "type": "string"
+        },
+        "status": {
+          "description": "partial: at least one page could not be read (see warnings).",
+          "enum": [
+            "complete",
+            "partial"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "counts": {
+          "$ref": "#/$defs/PackageCounts"
+        },
+        "tokenizer": {
+          "$ref": "#/$defs/TokenizerInfo"
+        },
+        "llm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LlmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "files": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FileRecord"
+          },
+          "description": "Checksum of every other file in the package.",
+          "title": "Files",
+          "type": "object"
+        }
+      },
+      "required": [
+        "okf_spec_version",
+        "generator",
+        "document_id",
+        "title",
+        "document_type",
+        "document_type_confidence",
+        "language",
+        "page_count",
+        "source",
+        "extraction",
+        "processed_at",
+        "status",
+        "counts",
+        "tokenizer",
+        "files"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "OptimizationReport": {
+      "additionalProperties": true,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "tokenizer": {
+          "$ref": "#/$defs/TokenizerInfo"
+        },
+        "baseline": {
+          "title": "Baseline",
+          "type": "string"
+        },
+        "token_budget": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Token Budget"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/TokenRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "duplicates": {
+          "items": {
+            "$ref": "#/$defs/DuplicateGroup"
+          },
+          "title": "Duplicates",
+          "type": "array"
+        },
+        "omitted_chunk_ids": {
+          "description": "Chunks left out of compact.md to meet the budget.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Omitted Chunk Ids",
+          "type": "array"
+        },
+        "preservation": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Numbers and dates in the source versus those still present in compact.md.",
+          "title": "Preservation",
+          "type": "object"
+        },
+        "missing_values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Values",
+          "type": "array"
+        },
+        "context_recommendations": {
+          "items": {
+            "$ref": "#/$defs/ContextFit"
+          },
+          "title": "Context Recommendations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "tokenizer",
+        "baseline",
+        "rows",
+        "duplicates",
+        "omitted_chunk_ids",
+        "preservation",
+        "context_recommendations"
+      ],
+      "title": "OptimizationReport",
+      "type": "object"
+    },
+    "PackageCounts": {
+      "additionalProperties": true,
+      "properties": {
+        "sections": {
+          "minimum": 0,
+          "title": "Sections",
+          "type": "integer"
+        },
+        "chunks": {
+          "minimum": 0,
+          "title": "Chunks",
+          "type": "integer"
+        },
+        "tables": {
+          "minimum": 0,
+          "title": "Tables",
+          "type": "integer"
+        },
+        "facts": {
+          "minimum": 0,
+          "title": "Facts",
+          "type": "integer"
+        },
+        "entities": {
+          "minimum": 0,
+          "title": "Entities",
+          "type": "integer"
+        },
+        "relationships": {
+          "minimum": 0,
+          "title": "Relationships",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sections",
+        "chunks",
+        "tables",
+        "facts",
+        "entities",
+        "relationships"
+      ],
+      "title": "PackageCounts",
+      "type": "object"
+    },
+    "PageRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "ocr",
+            "blank",
+            "needs_ocr",
+            "garbled",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "char_count": {
+          "minimum": 0,
+          "title": "Char Count",
+          "type": "integer"
+        },
+        "ocr_confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ocr Confidence"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "section_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Ids",
+          "type": "array"
+        },
+        "chunk_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Chunk Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "page",
+        "status",
+        "char_count"
+      ],
+      "title": "PageRecord",
+      "type": "object"
+    },
+    "Relationship": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^rel-\\d{5,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "description": "Known values: references, defines, amends, repeals, supersedes, implements, co_occurs",
+          "title": "Type",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "A section, table or entity ID.",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null when the reference could not be resolved.",
+          "title": "Target Id"
+        },
+        "target_text": {
+          "description": "The reference as written in the source.",
+          "title": "Target Text",
+          "type": "string"
+        },
+        "origin": {
+          "default": "extracted",
+          "enum": [
+            "extracted",
+            "llm"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "source_id",
+        "target_id",
+        "target_text",
+        "confidence",
+        "evidence"
+      ],
+      "title": "Relationship",
+      "type": "object"
+    },
+    "RelationshipsFile": {
+      "additionalProperties": true,
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/Relationship"
+          },
+          "title": "Relationships",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "relationships"
+      ],
+      "title": "RelationshipsFile",
+      "type": "object"
+    },
+    "RemovedLine": {
+      "additionalProperties": true,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Pages",
+          "type": "array"
+        },
+        "position": {
+          "enum": [
+            "header",
+            "footer"
+          ],
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "pages",
+        "position"
+      ],
+      "title": "RemovedLine",
+      "type": "object"
+    },
+    "SectionRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^sec-\\d{4,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "level": {
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "path": {
+          "description": "Titles from the top-level section down to this one.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "page_start": {
+          "minimum": 1,
+          "title": "Page Start",
+          "type": "integer"
+        },
+        "page_end": {
+          "minimum": 1,
+          "title": "Page End",
+          "type": "integer"
+        },
+        "token_count": {
+          "minimum": 0,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "summary": {
+          "default": "",
+          "description": "Key sentences copied from the section.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "interpretation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "LLM-written summary, if one was requested.",
+          "title": "Interpretation"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "chunk_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Chunk Ids",
+          "type": "array"
+        },
+        "table_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Table Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "level",
+        "path",
+        "page_start",
+        "page_end",
+        "token_count",
+        "file"
+      ],
+      "title": "SectionRecord",
+      "type": "object"
+    },
+    "SourceInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "included": {
+          "description": "Whether original/source.pdf is part of the package.",
+          "title": "Included",
+          "type": "boolean"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Untrusted PDF metadata.",
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "filename",
+        "sha256",
+        "size_bytes",
+        "included"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    },
+    "TableFile": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "header": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Header",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "section_id",
+        "page",
+        "header",
+        "rows"
+      ],
+      "title": "TableFile",
+      "type": "object"
+    },
+    "TableRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^tbl-\\d{4,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "rows": {
+          "minimum": 0,
+          "title": "Rows",
+          "type": "integer"
+        },
+        "columns": {
+          "minimum": 0,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "data_file": {
+          "title": "Data File",
+          "type": "string"
+        },
+        "empty_cell_ratio": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Empty Cell Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "section_id",
+        "page",
+        "rows",
+        "columns",
+        "file",
+        "data_file",
+        "empty_cell_ratio"
+      ],
+      "title": "TableRecord",
+      "type": "object"
+    },
+    "TokenRow": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "tokens": {
+          "minimum": 0,
+          "title": "Tokens",
+          "type": "integer"
+        },
+        "change_percent": {
+          "description": "Change against the raw text baseline; negative is smaller.",
+          "title": "Change Percent",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "tokens",
+        "change_percent"
+      ],
+      "title": "TokenRow",
+      "type": "object"
+    },
+    "TokenizerInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "exact": {
+          "description": "False when counts are estimates.",
+          "title": "Exact",
+          "type": "boolean"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "exact",
+        "note"
+      ],
+      "title": "TokenizerInfo",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "description": "When Claude is about to read a PDF that was already converted, mention the package.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Read(//**/*.pdf)",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.sh\" hook-read",
+            "shell": "bash",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

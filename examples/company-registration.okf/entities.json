@@ -1,0 +1,417 @@
+{
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "entities": [
+  {
+   "id": "ent-00001",
+   "type": "term",
+   "name": "Private company",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00003"
+    }
+   ]
+  },
+  {
+   "id": "ent-00002",
+   "type": "term",
+   "name": "Beneficial owner",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00003"
+    }
+   ]
+  },
+  {
+   "id": "ent-00003",
+   "type": "term",
+   "name": "Registered office",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00003"
+    }
+   ]
+  },
+  {
+   "id": "ent-00004",
+   "type": "organization",
+   "name": "Examplia Business Registry",
+   "aliases": [
+    "EBR"
+   ],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 7,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00001"
+    },
+    {
+     "page": 1,
+     "chunk_id": "chk-00002"
+    },
+    {
+     "page": 1,
+     "chunk_id": "chk-00004"
+    },
+    {
+     "page": 1,
+     "chunk_id": "chk-00006"
+    },
+    {
+     "page": 2,
+     "chunk_id": "chk-00008"
+    }
+   ]
+  },
+  {
+   "id": "ent-00005",
+   "type": "date",
+   "name": "15 January 2025",
+   "aliases": [],
+   "normalized": "2025-01-15",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00001"
+    }
+   ]
+  },
+  {
+   "id": "ent-00006",
+   "type": "law",
+   "name": "Companies Act, 2017",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00001"
+    }
+   ]
+  },
+  {
+   "id": "ent-00007",
+   "type": "quantity",
+   "name": "50 members",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00003"
+    }
+   ]
+  },
+  {
+   "id": "ent-00008",
+   "type": "percentage",
+   "name": "25%",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00003"
+    }
+   ]
+  },
+  {
+   "id": "ent-00009",
+   "type": "quantity",
+   "name": "30 days",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00004"
+    }
+   ]
+  },
+  {
+   "id": "ent-00010",
+   "type": "quantity",
+   "name": "5 working days",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 2,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00006"
+    },
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00011",
+   "type": "quantity",
+   "name": "20 working days",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00006"
+    }
+   ]
+  },
+  {
+   "id": "ent-00012",
+   "type": "date",
+   "name": "1 February 2025",
+   "aliases": [],
+   "normalized": "2025-02-01",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00013",
+   "type": "money",
+   "name": "USD 120",
+   "aliases": [],
+   "normalized": "USD 120",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00014",
+   "type": "money",
+   "name": "USD 180",
+   "aliases": [],
+   "normalized": "USD 180",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00015",
+   "type": "money",
+   "name": "USD 15",
+   "aliases": [],
+   "normalized": "USD 15",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00016",
+   "type": "money",
+   "name": "USD 25",
+   "aliases": [],
+   "normalized": "USD 25",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00017",
+   "type": "quantity",
+   "name": "1 working day",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00018",
+   "type": "money",
+   "name": "USD 10",
+   "aliases": [],
+   "normalized": "USD 10",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00019",
+   "type": "money",
+   "name": "USD 20",
+   "aliases": [],
+   "normalized": "USD 20",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00020",
+   "type": "quantity",
+   "name": "2 working days",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 1,
+     "chunk_id": "chk-00007"
+    }
+   ]
+  },
+  {
+   "id": "ent-00021",
+   "type": "date",
+   "name": "31 March",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 2,
+     "chunk_id": "chk-00008"
+    }
+   ]
+  },
+  {
+   "id": "ent-00022",
+   "type": "money",
+   "name": "USD 50",
+   "aliases": [],
+   "normalized": "USD 50",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 2,
+     "chunk_id": "chk-00008"
+    }
+   ]
+  },
+  {
+   "id": "ent-00023",
+   "type": "money",
+   "name": "USD 600",
+   "aliases": [],
+   "normalized": "USD 600",
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 2,
+     "chunk_id": "chk-00008"
+    }
+   ]
+  },
+  {
+   "id": "ent-00024",
+   "type": "quantity",
+   "name": "14 days",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 2,
+     "chunk_id": "chk-00008"
+    }
+   ]
+  },
+  {
+   "id": "ent-00025",
+   "type": "email",
+   "name": "help@ebr.example",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 2,
+     "chunk_id": "chk-00009"
+    }
+   ]
+  },
+  {
+   "id": "ent-00026",
+   "type": "url",
+   "name": "https://www.ebr.example/contact",
+   "aliases": [],
+   "normalized": null,
+   "origin": "extracted",
+   "mention_count": 1,
+   "mentions": [
+    {
+     "page": 2,
+     "chunk_id": "chk-00009"
+    }
+   ]
+  }
+ ]
+}

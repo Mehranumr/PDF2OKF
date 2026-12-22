@@ -1,0 +1,568 @@
+{
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "facts": [
+  {
+   "id": "fact-00001",
+   "kind": "date",
+   "topic": "Front matter",
+   "statement": "Issued by the Examplia Business Registry (EBR) on 15 January 2025.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0001",
+   "section": "Front matter",
+   "chunk_id": "chk-00001",
+   "table_id": null,
+   "confidence": 0.85,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "Issued by the Examplia Business Registry (EBR) on 15 January 2025."
+    }
+   ],
+   "entity_ids": [
+    "ent-00004",
+    "ent-00005"
+   ]
+  },
+  {
+   "id": "fact-00002",
+   "kind": "requirement",
+   "topic": "1. Introduction",
+   "statement": "Every company must be registered before it starts trading.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0002",
+   "section": "1. Introduction",
+   "chunk_id": "chk-00002",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "Every company must be registered before it starts trading."
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00003",
+   "kind": "definition",
+   "topic": "1.1 Definitions",
+   "statement": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0003",
+   "section": "1. Introduction > 1.1 Definitions",
+   "chunk_id": "chk-00003",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members."
+    }
+   ],
+   "entity_ids": [
+    "ent-00007",
+    "ent-00001"
+   ]
+  },
+  {
+   "id": "fact-00004",
+   "kind": "definition",
+   "topic": "1.1 Definitions",
+   "statement": "\"Beneficial owner\" means a natural person who holds, directly or indirectly, at least 25% of the voting rights.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0003",
+   "section": "1. Introduction > 1.1 Definitions",
+   "chunk_id": "chk-00003",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "\"Beneficial owner\" means a natural person who holds, directly or indirectly, at least 25% of the voting rights."
+    }
+   ],
+   "entity_ids": [
+    "ent-00008",
+    "ent-00002"
+   ]
+  },
+  {
+   "id": "fact-00005",
+   "kind": "definition",
+   "topic": "1.1 Definitions",
+   "statement": "Registered office means the address in Examplia to which official notices are sent.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0003",
+   "section": "1. Introduction > 1.1 Definitions",
+   "chunk_id": "chk-00003",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "Registered office means the address in Examplia to which official notices are sent."
+    }
+   ],
+   "entity_ids": [
+    "ent-00003"
+   ]
+  },
+  {
+   "id": "fact-00006",
+   "kind": "requirement",
+   "topic": "2. Registration Requirements",
+   "statement": "An applicant must submit the following documents: a) a completed application form EBR-1;",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "An applicant must submit the following documents:"
+    },
+    {
+     "page": 1,
+     "quote": "a) a completed application form EBR-1;"
+    }
+   ],
+   "entity_ids": [
+    "ent-00004"
+   ]
+  },
+  {
+   "id": "fact-00007",
+   "kind": "requirement",
+   "topic": "2. Registration Requirements",
+   "statement": "An applicant must submit the following documents: b) the memorandum and articles of association;",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "An applicant must submit the following documents:"
+    },
+    {
+     "page": 1,
+     "quote": "b) the memorandum and articles of association;"
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00008",
+   "kind": "requirement",
+   "topic": "2. Registration Requirements",
+   "statement": "An applicant must submit the following documents: c) a copy of the passport of each director;",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "An applicant must submit the following documents:"
+    },
+    {
+     "page": 1,
+     "quote": "c) a copy of the passport of each director;"
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00009",
+   "kind": "requirement",
+   "topic": "2. Registration Requirements",
+   "statement": "An applicant must submit the following documents: d) proof of the registered office address.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "An applicant must submit the following documents:"
+    },
+    {
+     "page": 1,
+     "quote": "d) proof of the registered office address."
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00010",
+   "kind": "requirement",
+   "topic": "2. Registration Requirements",
+   "statement": "The application must be filed within 30 days of the date of incorporation.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "The application must be filed within 30 days of the date of incorporation."
+    }
+   ],
+   "entity_ids": [
+    "ent-00009"
+   ]
+  },
+  {
+   "id": "fact-00011",
+   "kind": "prohibition",
+   "topic": "2. Registration Requirements",
+   "statement": "A company shall not use a name that is identical to the name of an existing company.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "A company shall not use a name that is identical to the name of an existing company."
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00012",
+   "kind": "permission",
+   "topic": "2. Registration Requirements",
+   "statement": "An applicant may request a name check before filing.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0004",
+   "section": "2. Registration Requirements",
+   "chunk_id": "chk-00004",
+   "table_id": null,
+   "confidence": 0.75,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "An applicant may request a name check before filing."
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00013",
+   "kind": "requirement",
+   "topic": "2.1 Directors",
+   "statement": "A private company must have at least one director who is a natural person aged 18 or over.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0005",
+   "section": "2. Registration Requirements > 2.1 Directors",
+   "chunk_id": "chk-00005",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "A private company must have at least one director who is a natural person aged 18 or over."
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00014",
+   "kind": "prohibition",
+   "topic": "2.1 Directors",
+   "statement": "A person who is an undischarged bankrupt must not act as a director.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0005",
+   "section": "2. Registration Requirements > 2.1 Directors",
+   "chunk_id": "chk-00005",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "A person who is an undischarged bankrupt must not act as a director."
+    }
+   ],
+   "entity_ids": []
+  },
+  {
+   "id": "fact-00015",
+   "kind": "numeric",
+   "topic": "3. Processing Time",
+   "statement": "Online applications are usually processed within 5 working days.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0006",
+   "section": "3. Processing Time",
+   "chunk_id": "chk-00006",
+   "table_id": null,
+   "confidence": 0.85,
+   "uncertain": true,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "Online applications are usually processed within 5 working days."
+    }
+   ],
+   "entity_ids": [
+    "ent-00010"
+   ]
+  },
+  {
+   "id": "fact-00016",
+   "kind": "numeric",
+   "topic": "3. Processing Time",
+   "statement": "Paper applications may take up to 20 working days.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0006",
+   "section": "3. Processing Time",
+   "chunk_id": "chk-00006",
+   "table_id": null,
+   "confidence": 0.85,
+   "uncertain": true,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "Paper applications may take up to 20 working days."
+    }
+   ],
+   "entity_ids": [
+    "ent-00011"
+   ]
+  },
+  {
+   "id": "fact-00017",
+   "kind": "permission",
+   "topic": "3. Processing Time",
+   "statement": "The EBR may refuse an application that is incomplete.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0006",
+   "section": "3. Processing Time",
+   "chunk_id": "chk-00006",
+   "table_id": null,
+   "confidence": 0.75,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "The EBR may refuse an application that is incomplete."
+    }
+   ],
+   "entity_ids": [
+    "ent-00004"
+   ]
+  },
+  {
+   "id": "fact-00018",
+   "kind": "date",
+   "topic": "4. Fees",
+   "statement": "The fees below apply from 1 February 2025.",
+   "origin": "extracted",
+   "source_page": 1,
+   "section_id": "sec-0007",
+   "section": "4. Fees",
+   "chunk_id": "chk-00007",
+   "table_id": null,
+   "confidence": 0.85,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 1,
+     "quote": "The fees below apply from 1 February 2025."
+    }
+   ],
+   "entity_ids": [
+    "ent-00012"
+   ]
+  },
+  {
+   "id": "fact-00019",
+   "kind": "table_row",
+   "topic": "4. Fees",
+   "statement": "Service: Private company registration; Online fee: USD 120; Paper fee: USD 180; Processing time: 5 working days",
+   "origin": "extracted",
+   "source_page": 2,
+   "section_id": "sec-0007",
+   "section": "4. Fees",
+   "chunk_id": "chk-00007",
+   "table_id": "tbl-0001",
+   "confidence": 0.85,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 2,
+     "quote": "Private company registration | USD 120 | USD 180 | 5 working days"
+    }
+   ],
+   "entity_ids": [
+    "ent-00013",
+    "ent-00014",
+    "ent-00010"
+   ]
+  },
+  {
+   "id": "fact-00020",
+   "kind": "table_row",
+   "topic": "4. Fees",
+   "statement": "Service: Name reservation; Online fee: USD 15; Paper fee: USD 25; Processing time: 1 working day",
+   "origin": "extracted",
+   "source_page": 2,
+   "section_id": "sec-0007",
+   "section": "4. Fees",
+   "chunk_id": "chk-00007",
+   "table_id": "tbl-0001",
+   "confidence": 0.85,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 2,
+     "quote": "Name reservation | USD 15 | USD 25 | 1 working day"
+    }
+   ],
+   "entity_ids": [
+    "ent-00015",
+    "ent-00016",
+    "ent-00017"
+   ]
+  },
+  {
+   "id": "fact-00021",
+   "kind": "table_row",
+   "topic": "4. Fees",
+   "statement": "Service: Certified copy; Online fee: USD 10; Paper fee: USD 20; Processing time: 2 working days",
+   "origin": "extracted",
+   "source_page": 2,
+   "section_id": "sec-0007",
+   "section": "4. Fees",
+   "chunk_id": "chk-00007",
+   "table_id": "tbl-0001",
+   "confidence": 0.85,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 2,
+     "quote": "Certified copy | USD 10 | USD 20 | 2 working days"
+    }
+   ],
+   "entity_ids": [
+    "ent-00018",
+    "ent-00019",
+    "ent-00020"
+   ]
+  },
+  {
+   "id": "fact-00022",
+   "kind": "requirement",
+   "topic": "5. Annual Obligations",
+   "statement": "Every registered company must file an annual return by 31 March each year.",
+   "origin": "extracted",
+   "source_page": 2,
+   "section_id": "sec-0008",
+   "section": "5. Annual Obligations",
+   "chunk_id": "chk-00008",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 2,
+     "quote": "Every registered company must file an annual return by 31 March each year."
+    }
+   ],
+   "entity_ids": [
+    "ent-00021"
+   ]
+  },
+  {
+   "id": "fact-00023",
+   "kind": "numeric",
+   "topic": "5. Annual Obligations",
+   "statement": "A late return incurs a penalty of USD 50 for each month of delay, up to a maximum of USD 600.",
+   "origin": "extracted",
+   "source_page": 2,
+   "section_id": "sec-0008",
+   "section": "5. Annual Obligations",
+   "chunk_id": "chk-00008",
+   "table_id": null,
+   "confidence": 0.85,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 2,
+     "quote": "A late return incurs a penalty of USD 50 for each month of delay, up to a maximum of USD 600."
+    }
+   ],
+   "entity_ids": [
+    "ent-00022",
+    "ent-00023"
+   ]
+  },
+  {
+   "id": "fact-00024",
+   "kind": "requirement",
+   "topic": "5. Annual Obligations",
+   "statement": "The company must notify the EBR within 14 days of any change to its directors, its registered office or its beneficial owners.",
+   "origin": "extracted",
+   "source_page": 2,
+   "section_id": "sec-0008",
+   "section": "5. Annual Obligations",
+   "chunk_id": "chk-00008",
+   "table_id": null,
+   "confidence": 0.9,
+   "uncertain": false,
+   "evidence": [
+    {
+     "page": 2,
+     "quote": "The company must notify the EBR within 14 days of any change to its directors, its registered office or its beneficial owners."
+    }
+   ],
+   "entity_ids": [
+    "ent-00024",
+    "ent-00004"
+   ]
+  }
+ ]
+}
