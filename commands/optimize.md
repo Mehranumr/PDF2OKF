@@ -1,14 +1,14 @@
 ---
 description: Rebuild the compact version of a document and measure tokens
-argument-hint: "<package.okf | document title> [--token-budget N] [--tokenizer NAME]"
+argument-hint: "<bundle.okf | document title> [--token-budget N] [--tokenizer NAME]"
 allowed-tools: ["Bash(${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.sh:*)", "Read"]
 ---
 
 Run the first line with the Bash tool or, if there is none, the second with the PowerShell tool. Put everything the user typed in single quotes, so that the shell does not interpret it:
 
 ```
-"${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.sh" --data "${CLAUDE_PLUGIN_DATA}" optimize <package> [--token-budget N]
-& "${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.ps1" --data "${CLAUDE_PLUGIN_DATA}" optimize <package> [--token-budget N]
+"${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.sh" --data "${CLAUDE_PLUGIN_DATA}" optimize <bundle> [--token-budget N]
+& "${CLAUDE_PLUGIN_ROOT}/scripts/pdf2okf.ps1" --data "${CLAUDE_PLUGIN_DATA}" optimize <bundle> [--token-budget N]
 ```
 
 User input: $ARGUMENTS

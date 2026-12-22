@@ -1,6 +1,8 @@
 # PDF2OKF
 
-PDF2OKF turns PDFs into **OKF packages**: folders of structured, searchable knowledge in which every fact quotes the page it came from. AI agents such as Claude Code can then find the right passage and cite it, without reading the whole document again for every question. It is a Claude Code plugin, a standalone command-line tool and an MCP server. It runs on your computer and needs no API key.
+PDF2OKF converts PDFs to the [**Open Knowledge Format (OKF)**](https://github.com/open-knowledge-format/open-knowledge-format), Google Cloud's open format for knowledge that people and AI agents share. The result is a folder of linked Markdown files with YAML metadata, in which every extracted claim cites its PDF page. It is a Claude Code plugin, a standalone command-line tool and an MCP server. It runs on your computer and needs no API key.
+
+PDF2OKF is an independent project, not made or endorsed by Google.
 
 **Status:** 0.1.0, beta. [DEVELOPMENT.md](DEVELOPMENT.md) lists what has and has not been tested.
 
@@ -12,33 +14,30 @@ An agent that answers from a PDF usually loads all of it, every time, and often 
 
 - read an overview, then only the section it needs;
 - search all converted documents and get passages with document, page and section;
-- check any extracted fact against a verbatim quote from the source page.
+- follow links between terms, rules and the sections they come from;
+- check any extracted claim against the page it cites.
 
 ### Measured token use
 
 Counted with `tiktoken:o200k_base`, against the raw text of the same PDF:
 
-| Document | Pages | Raw text | `document.md` | `compact.md` | `index.md` | One search (5 chunks) |
-|---|--:|--:|--:|--:|--:|--:|
-| [NIST CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) | 32 | 14,039 | -12% | -12% | -91% | -89% |
-| [BERT paper](https://arxiv.org/abs/1810.04805) | 16 | 17,326 | -8% | -7% | -88% | -92% |
-| [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | 15 | 10,135 | -3% | -2% | -81% | -89% |
-| Included sample | 2 | 563 | +19% | +15% | +15% | -51% |
+| Document | Pages | Raw text | Full text | `document.md` (outline) | One search (5 passages) |
+|---|--:|--:|--:|--:|--:|
+| [NIST CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) | 32 | 14,039 | -12% | -94% | -89% |
+| [BERT paper](https://arxiv.org/abs/1810.04805) | 16 | 17,326 | -8% | -92% | -92% |
+| [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | 15 | 10,135 | -4% | -90% | -89% |
 
-**The saving comes from reading less, not from compression.** The full text stays about the same size, and very short PDFs get bigger. Every conversion prints this table for your document. Counts are offline estimates, marked `ESTIMATED`, unless you choose a real tokenizer.
+Every conversion prints such a report for your document. **The saving comes from reading less, not from compression**: the full text stays about the same size, and very short PDFs get bigger. Counts are offline estimates, marked `ESTIMATED`, unless you choose a real tokenizer.
 
 ## Why not just Markdown?
 
-| | PDF to Markdown | OKF package |
+| | PDF to Markdown | OKF bundle from PDF2OKF |
 |---|---|---|
-| Text, headings, tables | Yes | Yes, as Markdown and as data |
-| Facts with kind, page, quote and confidence | No | Yes |
-| Page and section for every passage | Rarely | Always |
-| Unreadable pages | Often silently missing | Recorded; the package is marked `partial` |
-| Machine text kept apart from interpretation | No | `origin` is `extracted` or `llm` |
-| Can be validated | No | JSON Schema, checksums and reference checks |
-
-OKF here means **Optimized Knowledge Format**. It is separate from the *Open* Knowledge Format published by Google Cloud, but the Markdown files in each package follow the conventions of Open Knowledge Format 0.3 as well. See the [specification](docs/OKF_SPEC.md#1-name-and-relation-to-the-open-knowledge-format).
+| Structure | One long file | Linked concepts: sections, tables, definitions, requirements, organizations, laws |
+| Source of a claim | Rarely given | Footnote to the PDF page |
+| Unreadable pages | Often silently missing | Listed as warnings; affected concepts are marked `draft` |
+| Text worded by a model | Not marked | Under a heading that names the model |
+| Standard format for other OKF tools | No | Written to OKF 0.3 |
 
 ## Installation
 
@@ -76,11 +75,11 @@ pdf2okf doctor                # shows what is installed and working
 | `/pdf2okf:convert report.pdf` | Converts, validates and indexes a PDF |
 | `/pdf2okf:search notice period for termination` | Answers from converted documents, with page references |
 | `/pdf2okf:inspect report.okf` | Shows outline, facts and extraction problems |
-| `/pdf2okf:validate report.okf` | Checks a package |
+| `/pdf2okf:validate report.okf` | Checks a bundle |
 | `/pdf2okf:optimize report.okf --token-budget 4000` | Rebuilds the compact version and measures tokens |
 | `/pdf2okf:stats` | Lists documents, history and token totals |
 
-The plugin also adds four skills, a `document-analyst` agent, an MCP server, and a hook that mentions the package when Claude is about to read a PDF that was already converted.
+The plugin also adds four skills, a `document-analyst` agent, an MCP server, and a hook that mentions the bundle when Claude is about to read a PDF that was already converted.
 
 - **Windows:** in sessions that use PowerShell instead of Bash, Claude Code asks for approval before each PDF2OKF command.
 - **MCP server:** it starts once the environment exists, so run `/pdf2okf:stats` first, then `/mcp` to reconnect. It is started with `python3`; on Windows set the plugin's *Python command* to `python` with `/plugin configure pdf2okf@pdf2okf`. The slash commands work without it.
@@ -93,14 +92,14 @@ pdf2okf convert contract.pdf                         # writes contract.okf next 
 pdf2okf convert *.pdf -o knowledge/                  # several files
 pdf2okf convert scan.pdf --ocr-lang eng+urd          # scanned, two languages
 pdf2okf search "termination notice" --page 5-20      # search the library
-pdf2okf search "notice" --package contract.okf       # search one package, without the library
+pdf2okf search "notice" --bundle contract.okf       # search one bundle, without the library
 pdf2okf read contract.okf --section 4.2              # one section
 pdf2okf validate contract.okf --strict               # warnings count as failures
 pdf2okf optimize contract.okf --token-budget 4000 --tokenizer tiktoken:o200k_base
 pdf2okf dashboard                                    # local web view
 ```
 
-`convert`, `inspect`, `search`, `validate`, `optimize`, `stats` and `doctor` accept `--json`. Exit codes: 0 success, 1 invalid package or a failed file in a batch, 2 wrong input, 3 other failure.
+`convert`, `inspect`, `search`, `validate`, `optimize`, `stats` and `doctor` accept `--json`. Exit codes: 0 success, 1 invalid bundle or a failed file in a batch, 2 wrong input, 3 other failure.
 
 ### MCP server for other clients
 
@@ -110,44 +109,21 @@ pdf2okf dashboard                                    # local web view
 
 Tools: `search_documents`, `list_documents`, `read_document`, `convert_pdf`.
 
-## The OKF package
+## The OKF bundle
 
 ```
 contract.okf/
-  manifest.json        identity, source hash, extraction details, warnings, checksums
-  index.md             overview and outline: start here
-  document.md          full text with headings, tables and page markers
-  compact.md           full text without duplicates, optionally within a token budget
-  knowledge.json       facts
-  entities.json        organizations, laws, dates, amounts, ...
-  relationships.json   cross-references and definitions
-  index.json           pages, sections and tables
-  optimization.json    token report and what was removed
-  chunks/chunks.jsonl  passages for retrieval
-  sections/, tables/   one file each
-  original/            the PDF and the raw text of each page
+  index.md, log.md       bundle metadata and history
+  document.md            overview and outline: start here
+  sections/, tables/     the text, copied
+  definitions/, requirements/, organizations/, laws/, standards/
+  references/source.pdf  the original
+  .pdf2okf/              search and verification data, not part of the bundle
 ```
 
-A fact:
+[docs/BUNDLE_LAYOUT.md](docs/BUNDLE_LAYOUT.md) explains how a PDF is mapped to OKF. There is a complete [example bundle](examples/company-registration.okf/index.md).
 
-```json
-{
-  "id": "fact-00007",
-  "kind": "requirement",
-  "statement": "An applicant must submit the following documents: b) the memorandum and articles of association;",
-  "origin": "extracted",
-  "source_page": 1,
-  "section": "2. Registration Requirements",
-  "confidence": 0.9,
-  "uncertain": false,
-  "evidence": [
-    { "page": 1, "quote": "An applicant must submit the following documents:" },
-    { "page": 1, "quote": "b) the memorandum and articles of association;" }
-  ]
-}
-```
-
-The validator looks up each quote in the raw text of the page it names. Read the [specification](docs/OKF_SPEC.md), the [JSON Schema](schemas/okf.schema.json) or a complete [example package](examples/company-registration.okf/index.md).
+`pdf2okf validate` checks any bundle against the OKF 0.3 rules. For its own bundles it also looks up each extracted quote in the raw text of the page it names.
 
 ## Architecture
 
@@ -165,7 +141,7 @@ flowchart LR
   C --> F[Facts, entities, references]
   F -. only with --llm .-> LLM[LLM provider]
   LLM -. quotes are checked .-> F
-  F --> P[(OKF package)]
+  F --> P[(OKF bundle)]
   P --> V[Validator]
   P --> O[Token report]
   P --> X[(Search library: SQLite FTS5)]
@@ -220,7 +196,9 @@ The default Anthropic model is `claude-opus-5-6`, which requires 30-day data ret
 
 ## Limitations
 
-- **Fact finding is English only.** Other languages get text, sections, chunks and search, but few or no facts.
+- **Definitions and requirements work best in rule-like documents** such as laws, policies and contracts. Research papers give few useful ones.
+- **They are found in English only.** Other languages get sections, tables and search.
+- Search uses the text as converted. Edits you make to concept files are not searched.
 - Facts are sentences selected by rules. Some will be trivial and some important ones will be missed. Confidence is a rule-based score, not a probability.
 - Borderless tables are read as text unless you use Docling. Tables that continue on the next page are stored as two tables.
 - Labels inside figures appear as stray text. Images, charts and formulas are not interpreted.

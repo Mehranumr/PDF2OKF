@@ -1,14 +1,14 @@
 # Changelog
 
-This project follows [Semantic Versioning](https://semver.org). The OKF specification has its own version.
+This project follows [Semantic Versioning](https://semver.org). The Open Knowledge Format has its own version.
 
 ## 0.1.0 (unreleased)
 
 First version.
 
-- OKF specification 1.0.0 with JSON Schema
+- Output in the Open Knowledge Format 0.3, with a checker for any OKF bundle
 - Extraction with PyMuPDF, Tesseract OCR and optional Docling
-- Sections, semantic chunks, facts with verbatim quotes, entities and cross-references
+- Linked concepts for sections, tables, definitions, requirements, organizations, laws and standards, with page citations
 - Token report, duplicate removal and token budgets
 - Full-text search across documents; optional semantic search with Qdrant
 - Validator

@@ -2,20 +2,20 @@
 
 ## Modules
 
-| Package | Responsibility |
+| Bundle | Responsibility |
 |---|---|
 | `extraction` | PDF to pages of typed blocks (`ir.py`). `pymupdf_engine`, `docling_engine`; `reader` reads pages, `layout` finds headings, order and running lines |
 | `ocr` | Tesseract as a separate process |
 | `intelligence` | Language, document type, sections, facts, entities, references, optional LLM pass |
 | `chunking` | Splits sections where the vocabulary changes |
-| `compiler` | Writes and reads packages |
+| `compiler` | Writes and reads bundles |
 | `optimization` | Duplicates, token budget, token report |
 | `validation` | JSON Schema and integrity checks |
 | `retrieval` | SQLite FTS5 library, optional Qdrant index |
 | `providers` | LLM adapters |
 | `cli`, `mcp_server.py`, `dashboard` | Interfaces; all use `service.py` |
 
-`models.py` defines the format. The JSON Schema is generated from it.
+The output format is Open Knowledge Format 0.3; `compiler/concepts.py` writes it and `validation/okf.py` checks it. `models.py` defines the data files in `.pdf2okf`, and their JSON Schema is generated from it.
 
 ## Conversion
 
@@ -38,10 +38,10 @@ sequenceDiagram
   P->>P: write to a temporary folder
   P->>V: validate
   P->>P: move into place, all at once
-  P-->>U: package, report, warnings
+  P-->>U: bundle, report, warnings
 ```
 
-A failed conversion leaves no partial package. `--force` replaces only folders that PDF2OKF wrote and that hold no other files.
+A failed conversion leaves no partial bundle. `--force` replaces only folders that PDF2OKF wrote and that hold no other files.
 
 ## Decisions
 

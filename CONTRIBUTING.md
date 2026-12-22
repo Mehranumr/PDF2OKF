@@ -26,7 +26,7 @@ claude plugin validate . --strict             # after changing plugin files
 
 - Tests are deterministic and never call a real LLM service. Test PDFs are generated in code (`scripts/sample_pdfs.py`).
 - Never invent content: if something is uncertain, mark it or leave it out.
-- A change to the format needs a change to `docs/OKF_SPEC.md` and follows its versioning rules.
+- Bundles must conform to the Open Knowledge Format. Describe layout changes in `docs/BUNDLE_LAYOUT.md`; raise `DATA_VERSION` when files in `.pdf2okf` change incompatibly.
 - State token savings only with the tokenizer used and the baseline.
 - New required dependencies need a strong reason; prefer an extra.
 

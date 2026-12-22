@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import time
+from collections import Counter
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from .compiler.package import OkfPackage
+from .compiler.package import COMPACT_FILE, FULL_TEXT_FILE, OkfPackage
 from .config import ConvertOptions, data_home
 from .errors import InputError, Pdf2OkfError
 from .extraction.base import Progress
@@ -58,7 +59,7 @@ def convert_and_index(
 
 
 def open_package(reference: str) -> OkfPackage:
-    """A package path, or the ID, file name or title of an indexed document."""
+    """A bundle folder, or the ID, file name or title of an indexed document."""
     path = Path(reference)
     if path.exists():
         if path.suffix.lower() == ".pdf" and path.with_suffix(".okf").is_dir():
@@ -82,10 +83,12 @@ def inspect_package(package: OkfPackage) -> dict[str, Any]:
         "package": str(package.path),
         "manifest": manifest.model_dump(mode="json", exclude={"files"}),
         "facts_by_kind": kinds,
+        "concepts_by_type": dict(Counter(c.type for c in index.concepts)),
         "running_lines": [r.model_dump() for r in index.running_lines],
         "sections": [
             {
                 "id": s.id,
+                "file": s.file,
                 "title": s.title,
                 "level": s.level,
                 "pages": [s.page_start, s.page_end],
@@ -104,8 +107,11 @@ def read_part(
     page_to: int | None = None,
     chunk: str | None = None,
     table: str | None = None,
+    whole: Literal["full", "compact"] | None = None,
 ) -> str:
     """The text of a section, page range, chunk or table; the overview when nothing is named."""
+    if whole:
+        return package.read_text(FULL_TEXT_FILE if whole == "full" else COMPACT_FILE)
     index = package.index
     if section:
         key = section.casefold()
@@ -135,7 +141,7 @@ def read_part(
             raise InputError(f"Pages must be between 1 and {package.manifest.page_count}.")
         raw = package.raw_pages()
         return "\n".join(f"<!-- page {n} -->\n{raw[n].strip()}\n" for n in range(page, last + 1))
-    return package.read_text("index.md")
+    return package.read_text("document.md")
 
 
 def library_stats() -> dict[str, Any]:

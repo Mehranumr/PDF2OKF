@@ -1,0 +1,76 @@
+{
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "tokenizer": {
+  "name": "heuristic-v1",
+  "exact": false,
+  "note": "Offline estimate. Real counts depend on the model; use it for comparison, not billing."
+ },
+ "baseline": ".pdf2okf/extracted.txt: the raw text of every page",
+ "token_budget": null,
+ "rows": [
+  {
+   "name": "raw_text",
+   "description": "Baseline: raw text of every page",
+   "tokens": 567,
+   "change_percent": 0.0
+  },
+  {
+   "name": "full.md",
+   "description": "Full text with headings, tables and page markers",
+   "tokens": 576,
+   "change_percent": 1.6
+  },
+  {
+   "name": "compact.md",
+   "description": "Without duplicates",
+   "tokens": 611,
+   "change_percent": 7.8
+  },
+  {
+   "name": "document.md",
+   "description": "Overview and outline, where an agent starts",
+   "tokens": 568,
+   "change_percent": 0.2
+  },
+  {
+   "name": "search",
+   "description": "One search: 5 average chunks",
+   "tokens": 274,
+   "change_percent": -51.6
+  }
+ ],
+ "duplicates": [],
+ "omitted_chunk_ids": [],
+ "preservation": {
+  "values_in_source": 22,
+  "values_kept": 22
+ },
+ "missing_values": [],
+ "context_recommendations": [
+  {
+   "window": 8000,
+   "full_document_fits": true,
+   "recommendation": "Reading the full text (pdf2okf read --full) is fine; search is still cheaper for a single question."
+  },
+  {
+   "window": 32000,
+   "full_document_fits": true,
+   "recommendation": "Reading the full text (pdf2okf read --full) is fine; search is still cheaper for a single question."
+  },
+  {
+   "window": 128000,
+   "full_document_fits": true,
+   "recommendation": "Reading the full text (pdf2okf read --full) is fine; search is still cheaper for a single question."
+  },
+  {
+   "window": 200000,
+   "full_document_fits": true,
+   "recommendation": "Reading the full text (pdf2okf read --full) is fine; search is still cheaper for a single question."
+  },
+  {
+   "window": 1000000,
+   "full_document_fits": true,
+   "recommendation": "Reading the full text (pdf2okf read --full) is fine; search is still cheaper for a single question."
+  }
+ ]
+}

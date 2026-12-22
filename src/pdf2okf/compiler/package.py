@@ -1,4 +1,7 @@
-"""Reading and writing package directories. The only module that knows the file layout."""
+"""Reading and writing bundle directories. The only module that knows the file layout.
+
+A "package" in this code is an Open Knowledge Format bundle plus the data folder ``.pdf2okf``.
+"""
 
 from __future__ import annotations
 
@@ -14,27 +17,36 @@ from typing import Any, TypeVar
 
 from pydantic import ValidationError
 
-from .. import OKF_SPEC_VERSION
+from .. import DATA_VERSION
 from ..errors import InputError, PackageError
 from ..extraction.reader import sha256_file
 from ..models import (
     Chunk,
+    DataModel,
     EntitiesFile,
     FileRecord,
     IndexFile,
     KnowledgeFile,
     Manifest,
-    OkfModel,
     OptimizationReport,
     RelationshipsFile,
     TableFile,
 )
 
-M = TypeVar("M", bound=OkfModel)
+M = TypeVar("M", bound=DataModel)
 SUFFIX = ".okf"
-CHUNKS_FILE = "chunks/chunks.jsonl"
-RAW_TEXT_FILE = "original/extracted.txt"
-SOURCE_FILE = "original/source.pdf"
+SOURCE_FILE = "references/source.pdf"
+DATA = ".pdf2okf"  # the format excludes names that start with a dot from the bundle
+MANIFEST_FILE = f"{DATA}/manifest.json"
+KNOWLEDGE_FILE = f"{DATA}/knowledge.json"
+ENTITIES_FILE = f"{DATA}/entities.json"
+RELATIONSHIPS_FILE = f"{DATA}/relationships.json"
+INDEX_FILE = f"{DATA}/index.json"
+OPTIMIZATION_FILE = f"{DATA}/optimization.json"
+CHUNKS_FILE = f"{DATA}/chunks.jsonl"
+RAW_TEXT_FILE = f"{DATA}/extracted.txt"
+FULL_TEXT_FILE = f"{DATA}/full.md"
+COMPACT_FILE = f"{DATA}/compact.md"
 PAGE_SEPARATOR = "\f"
 
 
@@ -51,17 +63,17 @@ class OkfPackage:
     def __init__(self, path: Path | str) -> None:
         self.path = Path(path)
         if not self.path.exists():
-            raise PackageError(f"Package not found: {self.path}")
-        if not self.path.is_dir() or not (self.path / "manifest.json").is_file():
+            raise PackageError(f"Bundle not found: {self.path}")
+        if not self.path.is_dir() or not (self.path / MANIFEST_FILE).is_file():
             hint = "Convert the PDF first: pdf2okf convert <file.pdf>" if self.path.suffix.lower() == ".pdf" else None
-            raise PackageError(f"Not an OKF package (no manifest.json): {self.path}", hint=hint)
+            raise PackageError(f"Not a bundle made by pdf2okf (no {MANIFEST_FILE}): {self.path}", hint=hint)
 
     def file(self, relative: str) -> Path:
         """Resolve a path from inside the package, refusing anything that leaves it."""
         root = self.path.resolve()
         target = (root / relative).resolve()
         if not target.is_relative_to(root):
-            raise PackageError(f"Refusing a path outside the package: {relative}")
+            raise PackageError(f"Refusing a path outside the bundle: {relative}")
         return target
 
     def read_text(self, relative: str) -> str:
@@ -80,41 +92,41 @@ class OkfPackage:
         except json.JSONDecodeError as exc:
             raise PackageError(f"{relative} is not valid JSON: {exc}") from exc
         except ValidationError as exc:
-            raise PackageError(f"{relative} does not match the OKF schema: {describe_error(exc)}") from exc
+            raise PackageError(f"{relative} does not match the schema: {describe_error(exc)}") from exc
 
     @cached_property
     def manifest(self) -> Manifest:
         try:
-            raw = json.loads(self.read_text("manifest.json"))
+            raw = json.loads(self.read_text(MANIFEST_FILE))
         except json.JSONDecodeError as exc:
-            raise PackageError(f"manifest.json is not valid JSON: {exc}") from exc
-        found = str(raw.get("okf_spec_version", "")) if isinstance(raw, dict) else ""
-        if found and found.split(".")[0] != OKF_SPEC_VERSION.split(".")[0]:
+            raise PackageError(f"{MANIFEST_FILE} is not valid JSON: {exc}") from exc
+        found = str(raw.get("data_version", "")) if isinstance(raw, dict) else ""
+        if found and found.split(".")[0] != DATA_VERSION.split(".")[0]:
             raise PackageError(
-                f"This package uses OKF {found}; this version reads {OKF_SPEC_VERSION.split('.')[0]}.x.",
+                f"This bundle has pdf2okf data version {found}; this program reads {DATA_VERSION.split('.')[0]}.x.",
                 hint="Upgrade pdf2okf, or convert the PDF again.",
             )
-        return self.load("manifest.json", Manifest)
+        return self.load(MANIFEST_FILE, Manifest)
 
     @cached_property
     def knowledge(self) -> KnowledgeFile:
-        return self.load("knowledge.json", KnowledgeFile)
+        return self.load(KNOWLEDGE_FILE, KnowledgeFile)
 
     @cached_property
     def entities(self) -> EntitiesFile:
-        return self.load("entities.json", EntitiesFile)
+        return self.load(ENTITIES_FILE, EntitiesFile)
 
     @cached_property
     def relationships(self) -> RelationshipsFile:
-        return self.load("relationships.json", RelationshipsFile)
+        return self.load(RELATIONSHIPS_FILE, RelationshipsFile)
 
     @cached_property
     def index(self) -> IndexFile:
-        return self.load("index.json", IndexFile)
+        return self.load(INDEX_FILE, IndexFile)
 
     @cached_property
     def optimization(self) -> OptimizationReport | None:
-        return self.load("optimization.json", OptimizationReport) if self.file("optimization.json").exists() else None
+        return self.load(OPTIMIZATION_FILE, OptimizationReport) if self.file(OPTIMIZATION_FILE).exists() else None
 
     def table(self, data_file: str) -> TableFile:
         return self.load(data_file, TableFile)
@@ -148,17 +160,17 @@ def write_text(root: Path, relative: str, text: str) -> None:
     target.write_text(text, encoding="utf-8", newline="\n")
 
 
-def write_json(root: Path, relative: str, value: OkfModel | dict[str, Any]) -> None:
-    data = value.model_dump(mode="json") if isinstance(value, OkfModel) else value
+def write_json(root: Path, relative: str, value: DataModel | dict[str, Any]) -> None:
+    data = value.model_dump(mode="json") if isinstance(value, DataModel) else value
     write_text(root, relative, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 
 
+def record_file(path: Path) -> FileRecord:
+    return FileRecord(sha256=sha256_file(path), size_bytes=path.stat().st_size)
+
+
 def record_files(root: Path) -> dict[str, FileRecord]:
-    return {
-        name: FileRecord(sha256=sha256_file(root / name), size_bytes=(root / name).stat().st_size)
-        for name in list_files(root)
-        if name != "manifest.json"
-    }
+    return {name: record_file(root / name) for name in list_files(root) if name != MANIFEST_FILE}
 
 
 def resolve_output(source: Path, output: Path | None) -> Path:
@@ -171,19 +183,27 @@ def resolve_output(source: Path, output: Path | None) -> Path:
 def check_target(target: Path, force: bool) -> None:
     if not target.exists():
         return
-    if not (target / "manifest.json").is_file():
-        raise InputError(f"{target} already exists and is not an OKF package, so it will not be replaced.")
+    if not (target / MANIFEST_FILE).is_file():
+        raise InputError(f"{target} already exists and was not made by pdf2okf, so it will not be replaced.")
     if not force:
         raise InputError(f"{target} already exists.", hint="Use --force to replace it, or choose another --output.")
     try:
-        known = {*OkfPackage(target).manifest.files, "manifest.json"}
+        known = OkfPackage(target).manifest.files
     except PackageError:
-        known = None
-    extra = [f for f in list_files(target) if known is not None and f not in known]
+        return  # damaged; replacing it is the remedy
+    present = [f for f in list_files(target) if f != MANIFEST_FILE]
+    extra = [f for f in present if f not in known]
     if extra:
         raise InputError(
             f"{target} contains files that pdf2okf did not create: {', '.join(extra[:3])}.",
-            hint="Move them elsewhere first; replacing the package would delete them.",
+            hint="Move them elsewhere first; replacing the bundle would delete them.",
+        )
+    # People may correct concepts or record that they verified them. That work is not thrown away.
+    edited = [f for f in present if not f.startswith(".") and sha256_file(target / f) != known[f].sha256]
+    if edited:
+        raise InputError(
+            f"{target} was edited after the conversion: {', '.join(edited[:3])}.",
+            hint="Rename the folder to keep the edits, or delete it if they are not needed.",
         )
 
 
@@ -213,8 +233,9 @@ def staged_package(target: Path, force: bool) -> Iterator[Path]:
             shutil.rmtree(staging, ignore_errors=True)
 
 
-def update_manifest(package: OkfPackage) -> None:
-    """Record new checksums after files were added or changed."""
-    manifest = package.manifest.model_copy(update={"files": record_files(package.path)})
-    write_json(package.path, "manifest.json", manifest)
+def update_manifest(package: OkfPackage, changed: tuple[str, ...]) -> None:
+    """Record new checksums for ``changed`` only, so that edits to other files stay visible."""
+    files = {**package.manifest.files, **{name: record_file(package.path / name) for name in changed}}
+    manifest = package.manifest.model_copy(update={"files": files})
+    write_json(package.path, MANIFEST_FILE, manifest)
     package.__dict__.pop("manifest", None)

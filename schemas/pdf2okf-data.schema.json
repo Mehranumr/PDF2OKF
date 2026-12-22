@@ -1,32 +1,32 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Mehranumr/PDF2OKF/schemas/okf-1.0.0.schema.json",
-  "title": "Optimized Knowledge Format 1.0.0",
-  "description": "Validate one package file against '#/properties/<file name>', or an object that maps file names to parsed contents against the whole schema.",
+  "$id": "https://github.com/Mehranumr/PDF2OKF/schemas/pdf2okf-data-1.0.0.schema.json",
+  "title": "PDF2OKF data files 1.0.0",
+  "description": "These files are not part of the Open Knowledge Format bundle. Validate one file against '#/properties/<file name>', or an object that maps file names to parsed contents against the whole schema.",
   "type": "object",
   "properties": {
-    "manifest.json": {
+    ".pdf2okf/manifest.json": {
       "$ref": "#/$defs/Manifest"
     },
-    "knowledge.json": {
+    ".pdf2okf/knowledge.json": {
       "$ref": "#/$defs/KnowledgeFile"
     },
-    "entities.json": {
+    ".pdf2okf/entities.json": {
       "$ref": "#/$defs/EntitiesFile"
     },
-    "relationships.json": {
+    ".pdf2okf/relationships.json": {
       "$ref": "#/$defs/RelationshipsFile"
     },
-    "index.json": {
+    ".pdf2okf/index.json": {
       "$ref": "#/$defs/IndexFile"
     },
-    "optimization.json": {
+    ".pdf2okf/optimization.json": {
       "$ref": "#/$defs/OptimizationReport"
     },
-    "tables/*.json": {
+    ".pdf2okf/tables/*.json": {
       "$ref": "#/$defs/TableFile"
     },
-    "chunks/chunks.jsonl#line": {
+    ".pdf2okf/chunks.jsonl#line": {
       "$ref": "#/$defs/Chunk"
     }
   },
@@ -131,6 +131,35 @@
         "content_sha256"
       ],
       "title": "Chunk",
+      "type": "object"
+    },
+    "ConceptRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "type",
+        "title",
+        "description"
+      ],
+      "title": "ConceptRecord",
       "type": "object"
     },
     "ContextFit": {
@@ -549,6 +578,14 @@
           "title": "Tables",
           "type": "array"
         },
+        "concepts": {
+          "description": "Every concept in the bundle.",
+          "items": {
+            "$ref": "#/$defs/ConceptRecord"
+          },
+          "title": "Concepts",
+          "type": "array"
+        },
         "running_lines": {
           "description": "Repeated page headers and footers left out of the content.",
           "items": {
@@ -637,14 +674,19 @@
       "additionalProperties": true,
       "properties": {
         "format": {
-          "const": "optimized-knowledge-format",
-          "default": "optimized-knowledge-format",
+          "const": "pdf2okf-data",
+          "default": "pdf2okf-data",
           "title": "Format",
           "type": "string"
         },
-        "okf_spec_version": {
+        "data_version": {
           "pattern": "^\\d+\\.\\d+\\.\\d+$",
-          "title": "Okf Spec Version",
+          "title": "Data Version",
+          "type": "string"
+        },
+        "okf_version": {
+          "description": "Version of the Open Knowledge Format that the bundle follows.",
+          "title": "Okf Version",
           "type": "string"
         },
         "generator": {
@@ -736,13 +778,14 @@
           "additionalProperties": {
             "$ref": "#/$defs/FileRecord"
           },
-          "description": "Checksum of every other file in the package.",
+          "description": "Checksum of every other file, as converted.",
           "title": "Files",
           "type": "object"
         }
       },
       "required": [
-        "okf_spec_version",
+        "data_version",
+        "okf_version",
         "generator",
         "document_id",
         "title",
@@ -876,6 +919,13 @@
         "relationships": {
           "minimum": 0,
           "title": "Relationships",
+          "type": "integer"
+        },
+        "concepts": {
+          "default": 0,
+          "description": "Concept files in the bundle.",
+          "minimum": 0,
+          "title": "Concepts",
           "type": "integer"
         }
       },
@@ -1216,7 +1266,7 @@
           "type": "integer"
         },
         "included": {
-          "description": "Whether original/source.pdf is part of the package.",
+          "description": "Whether references/source.pdf is part of the bundle.",
           "title": "Included",
           "type": "boolean"
         },

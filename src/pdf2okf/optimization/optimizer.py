@@ -9,8 +9,17 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
-from ..compiler.markdown import escape, frontmatter
-from ..compiler.package import OkfPackage, update_manifest, write_json, write_text
+from ..compiler.markdown import escape
+from ..compiler.package import (
+    COMPACT_FILE,
+    FULL_TEXT_FILE,
+    OPTIMIZATION_FILE,
+    RAW_TEXT_FILE,
+    OkfPackage,
+    update_manifest,
+    write_json,
+    write_text,
+)
 from ..models import (
     Chunk,
     ContextFit,
@@ -119,14 +128,11 @@ def _render(
     total: int,
 ) -> str:
     omitted = total - len(keep)
-    parts = [
-        frontmatter({"type": "Document Digest", "title": manifest.title, "x-okf-id": manifest.document_id}),
-        f"# {escape(manifest.title)}\n",
-    ]
+    parts = [f"# {escape(manifest.title)}\n"]
     if omitted:
         parts.append(
             f"Partial text: {omitted} of {total} chunks were left out to fit a token budget. "
-            "See optimization.json for their IDs and document.md for the full text.\n"
+            "See optimization.json for their IDs and full.md for the full text.\n"
         )
     for section in sections:
         chunk_ids = [c for c in section.chunk_ids if c in keep]
@@ -171,11 +177,11 @@ def _source_values(raw_pages: dict[int, str], index: IndexFile) -> set[str]:
 def _recommend(window: int, full: int, compact: int, index_tokens: int) -> ContextFit:
     room = window // 2  # leave half for instructions, other context and the answer
     if full <= room:
-        advice = "Reading document.md whole is fine; search is still cheaper for a single question."
+        advice = "Reading the full text (pdf2okf read --full) is fine; search is still cheaper for a single question."
     elif compact <= room:
-        advice = "Read compact.md, and cite from sections/."
+        advice = "Read the compact text (pdf2okf read --compact), and cite from sections/."
     elif index_tokens <= room:
-        advice = "Start with index.md, then search or open single sections."
+        advice = "Start with document.md, then search or open single sections."
     else:
         advice = "Use search only; even the outline is large for this window."
     return ContextFit(window=window, full_document_fits=full <= room, recommendation=advice)
@@ -211,8 +217,8 @@ def optimize_package(
 
     raw_pages = package.raw_pages()
     baseline = tokenizer.count("\n".join(raw_pages.values()))
-    document = tokenizer.count(package.read_text("document.md"))
-    compact_tokens, index_tokens = tokenizer.count(compact), tokenizer.count(package.read_text("index.md"))
+    document = tokenizer.count(package.read_text(FULL_TEXT_FILE))
+    compact_tokens, index_tokens = tokenizer.count(compact), tokenizer.count(package.read_text("document.md"))
     average = sum(tokenizer.count(c.text) for c in chunks) / len(chunks) if chunks else 0
 
     def row(name: str, description: str, tokens: float) -> TokenRow:
@@ -226,16 +232,16 @@ def optimize_package(
         document_id=manifest.document_id,
         tokenizer=tokenizer.info,
         token_budget=budget,
-        baseline="original/extracted.txt: the raw text of every page",
+        baseline=f"{RAW_TEXT_FILE}: the raw text of every page",
         rows=[
             row("raw_text", "Baseline: raw text of every page", baseline),
-            row("document.md", "Full text with headings, tables and page markers", document),
+            row("full.md", "Full text with headings, tables and page markers", document),
             row(
                 "compact.md",
                 "Without duplicates" + (f", within {budget} tokens" if budget else ""),
                 compact_tokens,
             ),
-            row("index.md", "Overview and outline", index_tokens),
+            row("document.md", "Overview and outline, where an agent starts", index_tokens),
             row("search", f"One search: {results} average chunks", average * results),
         ],
         duplicates=duplicates,
@@ -247,8 +253,8 @@ def optimize_package(
         missing_values=missing[:200],
         context_recommendations=[_recommend(w, document, compact_tokens, index_tokens) for w in WINDOWS],
     )
-    write_text(package.path, "compact.md", compact)
-    write_json(package.path, "optimization.json", report)
-    update_manifest(package)
+    write_text(package.path, COMPACT_FILE, compact)
+    write_json(package.path, OPTIMIZATION_FILE, report)
+    update_manifest(package, (COMPACT_FILE, OPTIMIZATION_FILE))
     package.__dict__.pop("optimization", None)
     return report

@@ -35,10 +35,10 @@ def hook_read() -> int:
     with contextlib.suppress(Exception):
         pdf = Path(json.load(sys.stdin)["tool_input"]["file_path"])
         package = pdf.with_suffix(".okf")
-        manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads((package / ".pdf2okf" / "manifest.json").read_text(encoding="utf-8"))
         if pdf.suffix.lower() == ".pdf" and manifest["source"]["size_bytes"] == pdf.stat().st_size:
             text = (
-                f"This PDF was already converted to {package}. Reading index.md there, or searching with "
+                f"This PDF was already converted to the OKF bundle {package}. Reading document.md there, or searching with "
                 "/pdf2okf:search, usually needs far fewer tokens than the PDF and gives page references."
             )
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": text}}))

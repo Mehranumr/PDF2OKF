@@ -29,7 +29,7 @@ class OcrError(Pdf2OkfError):
 
 
 class PackageError(Pdf2OkfError):
-    """An OKF package is missing, malformed or unsupported."""
+    """An OKF bundle is missing, malformed or unsupported."""
 
 
 class ProviderError(Pdf2OkfError):
