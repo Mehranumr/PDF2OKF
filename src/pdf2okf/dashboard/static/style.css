@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#1c2430, #e4e8ee);
+  --quiet: light-dark(#5a6675, #9aa6b5);
+  --page: light-dark(#fbfbf9, #14181e);
+  --rule: light-dark(#d9dcd7, #323a45);
+  --accent: light-dark(#0b5c6b, #6cc5d6);
+  --good: light-dark(#1d6b3a, #7fd09b);
+  --bad: light-dark(#a3271c, #ff9d90);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 Georgia, "Times New Roman", serif; color: var(--ink); background: var(--page); }
+header, main { max-width: 68rem; margin: 0 auto; padding: 1.25rem; }
+header { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+h1 { font-size: 1.35rem; margin: 0; }
+h1 a { color: inherit; text-decoration: none; }
+h2 { font-size: 1.5rem; margin: 1.5rem 0 .5rem; text-wrap: balance; }
+h3 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+label, th, button, input, nav, .meta { font-family: system-ui, sans-serif; font-size: .875rem; }
+label { display: block; color: var(--quiet); }
+input { font-size: 1rem; padding: .45rem .6rem; width: min(20rem, 60vw); color: inherit; background: transparent; border: 1px solid var(--quiet); border-radius: 4px; }
+button { padding: .55rem .9rem; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); cursor: pointer; }
+button[aria-current="true"] { background: var(--accent); color: var(--page); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+.meta { color: var(--quiet); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--quiet); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.hit { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; margin: .25rem 0; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

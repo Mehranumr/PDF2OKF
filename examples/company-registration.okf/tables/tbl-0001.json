@@ -1,0 +1,33 @@
+{
+ "id": "tbl-0001",
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "caption": "Table 1: Registration fees",
+ "section_id": "sec-0007",
+ "page": 2,
+ "header": [
+  "Service",
+  "Online fee",
+  "Paper fee",
+  "Processing time"
+ ],
+ "rows": [
+  [
+   "Private company registration",
+   "USD 120",
+   "USD 180",
+   "5 working days"
+  ],
+  [
+   "Name reservation",
+   "USD 15",
+   "USD 25",
+   "1 working day"
+  ],
+  [
+   "Certified copy",
+   "USD 10",
+   "USD 20",
+   "2 working days"
+  ]
+ ]
+}

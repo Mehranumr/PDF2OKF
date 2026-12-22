@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pdf2okf",
+  "displayName": "PDF2OKF",
+  "version": "0.1.0",
+  "description": "Convert PDFs into searchable, source-traceable knowledge packages, so Claude can answer from the right page without rereading the whole document.",
+  "author": { "name": "Mehran Khan", "url": "https://github.com/Mehranumr" },
+  "homepage": "https://github.com/Mehranumr/PDF2OKF",
+  "repository": "https://github.com/Mehranumr/PDF2OKF",
+  "license": "MIT",
+  "keywords": ["pdf", "documents", "search", "knowledge", "ocr", "mcp"],
+  "userConfig": {
+    "python": {
+      "type": "string",
+      "title": "Python command",
+      "description": "Python 3.11 or newer, used to start the MCP server. On Windows this is usually python.",
+      "default": "python3"
+    }
+  },
+  "mcpServers": {
+    "library": {
+      "command": "${user_config.python}",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/launcher.py", "--data", "${CLAUDE_PLUGIN_DATA}", "mcp"]
+    }
+  }
+}

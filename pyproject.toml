@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf2okf"
+dynamic = ["version"]
+description = "Convert PDFs into OKF packages: structured, searchable, source-traceable knowledge for AI agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mehran Khan" }]
+keywords = ["pdf", "okf", "knowledge", "rag", "claude-code", "mcp", "ai-agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing",
+  "Typing :: Typed",
+]
+# Deliberately small: everything else is an extra or an external program.
+dependencies = ["pymupdf>=1.24.10", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+docling = ["docling>=2.20"]
+tiktoken = ["tiktoken>=0.7"]
+anthropic = ["anthropic>=1.0"]
+openai = ["openai>=1.50"]
+qdrant = ["qdrant-client>=1.12"]
+mcp = ["mcp>=2.0,<3"]
+dev = ["pytest>=8", "pytest-cov", "pytest-xdist", "jsonschema>=4.20", "pyyaml>=6", "ruff", "mypy", "build"]
+
+[project.scripts]
+pdf2okf = "pdf2okf.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/Mehranumr/PDF2OKF"
+Issues = "https://github.com/Mehranumr/PDF2OKF/issues"
+Changelog = "https://github.com/Mehranumr/PDF2OKF/blob/master/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/pdf2okf/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf2okf"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "schemas", "docs", "scripts", "examples", "commands", "skills", "agents", "hooks", ".claude-plugin", "/*.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# With -n, keep each file on one worker: fixtures and heavy imports are then loaded once.
+addopts = "-ra --dist loadfile"
+markers = [
+  "ocr: needs a Tesseract executable",
+  "docling: needs the docling extra (downloads models on first use)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"src/pdf2okf/retrieval/*" = ["S608", "E501"]  # conditions are fixed strings; user input is bound
+"src/pdf2okf/intelligence/entities.py" = ["E501"]  # long patterns are clearer on one line
+"scripts/launcher.py" = ["S603", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["pdf2okf"]
+mypy_path = "src"
+strict = true
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+module = ["pymupdf.*", "docling.*", "docling_core.*", "tiktoken.*", "qdrant_client.*", "anthropic.*", "openai.*", "mcp.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = ["pdf2okf.mcp_server"]
+disallow_untyped_decorators = false

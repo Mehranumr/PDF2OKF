@@ -1,0 +1,70 @@
+{
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "relationships": [
+  {
+   "id": "rel-00001",
+   "type": "references",
+   "source_id": "sec-0002",
+   "target_id": "sec-0007",
+   "target_text": "Section 4",
+   "origin": "extracted",
+   "confidence": 0.9,
+   "evidence": {
+    "page": 1,
+    "quote": "Section 4 lists the fees that apply."
+   }
+  },
+  {
+   "id": "rel-00002",
+   "type": "references",
+   "source_id": "sec-0008",
+   "target_id": "sec-0005",
+   "target_text": "Section 2.1",
+   "origin": "extracted",
+   "confidence": 0.9,
+   "evidence": {
+    "page": 2,
+    "quote": "See Section 2.1 for the rules on directors."
+   }
+  },
+  {
+   "id": "rel-00003",
+   "type": "defines",
+   "source_id": "sec-0003",
+   "target_id": "ent-00001",
+   "target_text": "Private company",
+   "origin": "extracted",
+   "confidence": 0.9,
+   "evidence": {
+    "page": 1,
+    "quote": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members."
+   }
+  },
+  {
+   "id": "rel-00004",
+   "type": "defines",
+   "source_id": "sec-0003",
+   "target_id": "ent-00002",
+   "target_text": "Beneficial owner",
+   "origin": "extracted",
+   "confidence": 0.9,
+   "evidence": {
+    "page": 1,
+    "quote": "\"Beneficial owner\" means a natural person who holds, directly or indirectly, at least 25% of the voting rights."
+   }
+  },
+  {
+   "id": "rel-00005",
+   "type": "defines",
+   "source_id": "sec-0003",
+   "target_id": "ent-00003",
+   "target_text": "Registered office",
+   "origin": "extracted",
+   "confidence": 0.9,
+   "evidence": {
+    "page": 1,
+    "quote": "Registered office means the address in Examplia to which official notices are sent."
+   }
+  }
+ ]
+}

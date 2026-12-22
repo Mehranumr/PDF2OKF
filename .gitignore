@@ -1,0 +1,22 @@
+# Local toolchain and environments
+.tools/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Generated packages (the committed example lives in examples/)
+*.okf/
+!examples/*.okf/
+.env
+.claude/settings.local.json

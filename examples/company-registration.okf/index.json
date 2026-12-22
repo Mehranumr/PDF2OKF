@@ -1,0 +1,264 @@
+{
+ "document_id": "doc-8c7cab1e8d8f8b0b",
+ "pages": [
+  {
+   "page": 1,
+   "status": "ok",
+   "char_count": 1674,
+   "ocr_confidence": null,
+   "error": null,
+   "section_ids": [
+    "sec-0001",
+    "sec-0002",
+    "sec-0003",
+    "sec-0004",
+    "sec-0005",
+    "sec-0006",
+    "sec-0007"
+   ],
+   "chunk_ids": [
+    "chk-00001",
+    "chk-00002",
+    "chk-00003",
+    "chk-00004",
+    "chk-00005",
+    "chk-00006",
+    "chk-00007"
+   ]
+  },
+  {
+   "page": 2,
+   "status": "ok",
+   "char_count": 731,
+   "ocr_confidence": null,
+   "error": null,
+   "section_ids": [
+    "sec-0007",
+    "sec-0008",
+    "sec-0009"
+   ],
+   "chunk_ids": [
+    "chk-00007",
+    "chk-00008",
+    "chk-00009"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-0001",
+   "title": "Front matter",
+   "level": 1,
+   "number": null,
+   "path": [
+    "Front matter"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 38,
+   "summary": "Issued by the Examplia Business Registry (EBR) on 15 January 2025.",
+   "interpretation": null,
+   "file": "sections/sec-0001.md",
+   "chunk_ids": [
+    "chk-00001"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0002",
+   "title": "1. Introduction",
+   "level": 1,
+   "number": "1",
+   "path": [
+    "1. Introduction"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 36,
+   "summary": "Every company must be registered before it starts trading.",
+   "interpretation": null,
+   "file": "sections/sec-0002.md",
+   "chunk_ids": [
+    "chk-00002"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0003",
+   "title": "1.1 Definitions",
+   "level": 2,
+   "number": "1.1",
+   "path": [
+    "1. Introduction",
+    "1.1 Definitions"
+   ],
+   "parent_id": "sec-0002",
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 66,
+   "summary": "\"Private company\" means a company that restricts the transfer of its shares and has no more than 50 members. \"Beneficial owner\" means a natural person who holds, directly or indirectly, at least 25% of the voting rights.",
+   "interpretation": null,
+   "file": "sections/sec-0003.md",
+   "chunk_ids": [
+    "chk-00003"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0004",
+   "title": "2. Registration Requirements",
+   "level": 1,
+   "number": "2",
+   "path": [
+    "2. Registration Requirements"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 91,
+   "summary": "The application must be filed within 30 days of the date of incorporation. A company shall not use a name that is identical to the name of an existing company.",
+   "interpretation": null,
+   "file": "sections/sec-0004.md",
+   "chunk_ids": [
+    "chk-00004"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0005",
+   "title": "2.1 Directors",
+   "level": 2,
+   "number": "2.1",
+   "path": [
+    "2. Registration Requirements",
+    "2.1 Directors"
+   ],
+   "parent_id": "sec-0004",
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 37,
+   "summary": "A private company must have at least one director who is a natural person aged 18 or over. A person who is an undischarged bankrupt must not act as a director.",
+   "interpretation": null,
+   "file": "sections/sec-0005.md",
+   "chunk_ids": [
+    "chk-00005"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0006",
+   "title": "3. Processing Time",
+   "level": 1,
+   "number": "3",
+   "path": [
+    "3. Processing Time"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 1,
+   "token_count": 33,
+   "summary": "Online applications are usually processed within 5 working days. The EBR may refuse an application that is incomplete.",
+   "interpretation": null,
+   "file": "sections/sec-0006.md",
+   "chunk_ids": [
+    "chk-00006"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0007",
+   "title": "4. Fees",
+   "level": 1,
+   "number": "4",
+   "path": [
+    "4. Fees"
+   ],
+   "parent_id": null,
+   "page_start": 1,
+   "page_end": 2,
+   "token_count": 97,
+   "summary": "The fees below apply from 1 February 2025.",
+   "interpretation": null,
+   "file": "sections/sec-0007.md",
+   "chunk_ids": [
+    "chk-00007"
+   ],
+   "table_ids": [
+    "tbl-0001"
+   ]
+  },
+  {
+   "id": "sec-0008",
+   "title": "5. Annual Obligations",
+   "level": 1,
+   "number": "5",
+   "path": [
+    "5. Annual Obligations"
+   ],
+   "parent_id": null,
+   "page_start": 2,
+   "page_end": 2,
+   "token_count": 78,
+   "summary": "Every registered company must file an annual return by 31 March each year. The company must notify the EBR within 14 days of any change to its directors, its registered office or its beneficial owners.",
+   "interpretation": null,
+   "file": "sections/sec-0008.md",
+   "chunk_ids": [
+    "chk-00008"
+   ],
+   "table_ids": []
+  },
+  {
+   "id": "sec-0009",
+   "title": "6. Contact",
+   "level": 1,
+   "number": "6",
+   "path": [
+    "6. Contact"
+   ],
+   "parent_id": null,
+   "page_start": 2,
+   "page_end": 2,
+   "token_count": 25,
+   "summary": "Questions can be sent to help@ebr.example or submitted at https://www.ebr.example/contact.",
+   "interpretation": null,
+   "file": "sections/sec-0009.md",
+   "chunk_ids": [
+    "chk-00009"
+   ],
+   "table_ids": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-0001",
+   "caption": "Table 1: Registration fees",
+   "section_id": "sec-0007",
+   "page": 2,
+   "rows": 3,
+   "columns": 4,
+   "file": "tables/tbl-0001.md",
+   "data_file": "tables/tbl-0001.json",
+   "empty_cell_ratio": 0.0
+  }
+ ],
+ "running_lines": [
+  {
+   "text": "Republic of Examplia - Business Registry",
+   "pages": [
+    1,
+    2
+   ],
+   "position": "header"
+  },
+  {
+   "text": "Page 1",
+   "pages": [
+    1,
+    2
+   ],
+   "position": "footer"
+  }
+ ]
+}

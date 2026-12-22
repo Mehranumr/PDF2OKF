@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "pdf2okf",
+  "description": "PDF2OKF: PDFs as searchable, source-traceable knowledge for AI agents",
+  "owner": { "name": "Mehran Khan" },
+  "plugins": [
+    {
+      "name": "pdf2okf",
+      "source": "./",
+      "description": "Convert, search, validate and measure PDF knowledge packages",
+      "category": "productivity"
+    }
+  ]
+}
